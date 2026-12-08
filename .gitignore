@@ -1,0 +1,6 @@
+dataset/audio/
+results/
+.cache/
+__pycache__/
+*.pyc
+.venv/

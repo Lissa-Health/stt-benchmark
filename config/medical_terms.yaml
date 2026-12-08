@@ -1,0 +1,20 @@
+# Surface forms are matched after normalization; keep inflections.
+terms:
+  - id: fetometry
+    forms: [фетометрия, фетометрические]
+  - id: bpd
+    forms: [бипариетальный размер, бпр]
+  - id: chorion
+    forms: [хорион]
+  - id: umbilical_cord
+    forms: [пуповина, пуповины]
+  - id: pulsatility_index
+    forms: [пульсационный индекс, пи]
+  - id: transabdominal
+    forms: [трансабдоминальное, трансабдоминальный, трансабдоминально]
+  - id: transvaginal
+    forms: [трансвагинальное, трансвагинальный, трансвагинально]
+  - id: blood_pressure
+    forms: [артериальное давление, ад]
+  - id: heart_rate
+    forms: [частота сердечных сокращений, чсс]

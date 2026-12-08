@@ -1,0 +1,81 @@
+# Benchmark candidates. API keys are referenced by env var name only.
+# Local endpoint: ssh -L 9090:127.0.0.1:9090 ubuntu@<stt-bench-vm>
+models:
+  # --- self-hosted on stt-bench (stt-service HTTP API) ---
+  - id: whisper_podlodka
+    kind: local_http
+    endpoint: ${STT_SERVICE_URL:-http://127.0.0.1:9090}
+    model: whisper_podlodka
+    language: ru
+  - id: whisper_turbo
+    kind: local_http
+    endpoint: ${STT_SERVICE_URL:-http://127.0.0.1:9090}
+    model: whisper
+    language: ru
+  - id: gigaam_v3_e2e_rnnt
+    kind: local_http
+    endpoint: ${STT_SERVICE_URL:-http://127.0.0.1:9090}
+    model: gigaam_v3_e2e_rnnt
+    language: ru
+  - id: gigaam_v3_e2e_ctc
+    kind: local_http
+    endpoint: ${STT_SERVICE_URL:-http://127.0.0.1:9090}
+    model: gigaam_v3_e2e_ctc
+    language: ru
+  - id: parakeet_v3
+    kind: local_http
+    endpoint: ${STT_SERVICE_URL:-http://127.0.0.1:9090}
+    model: parakeet
+    language: ru
+  - id: t_one
+    kind: local_http
+    endpoint: ${STT_SERVICE_URL:-http://127.0.0.1:9090}
+    model: t_one
+    language: ru
+  - id: vosk_small
+    kind: local_http
+    endpoint: ${STT_SERVICE_URL:-http://127.0.0.1:9090}
+    model: vosk
+    language: ru
+
+  # --- API-only providers ---
+  - id: deepgram_nova3
+    kind: api
+    adapter: deepgram
+    provider: Deepgram
+    model: nova-3
+    language: ru
+    api_key_env: DEEPGRAM_API_KEY
+    price_per_minute: 0.0077
+    query: {diarize: true}
+  - id: azure_fast_transcription
+    kind: api
+    adapter: azure_speech
+    provider: Azure Speech
+    model: fast-transcription
+    language: ru-RU
+    endpoint: ${AZURE_SPEECH_ENDPOINT:-}
+    api_key_env: AZURE_SPEECH_KEY
+    price_per_minute: 0.0167
+  - id: openai_gpt4o_transcribe
+    kind: api
+    adapter: openai_speech
+    provider: OpenAI
+    model: gpt-4o-transcribe
+    language: ru
+    api_key_env: OPENAI_API_KEY
+    price_per_minute: 0.006
+  - id: yandex_speechkit
+    kind: api
+    adapter: yandex_speechkit
+    provider: Yandex SpeechKit
+    model: general
+    language: ru-RU
+    api_key_env: YANDEX_SPEECHKIT_API_KEY
+    price_per_minute: 0.0025
+
+  # --- deterministic adapter for harness tests ---
+  - id: mock
+    kind: mock
+    model: mock
+    noise: 0.1

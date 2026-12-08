@@ -1,0 +1,20 @@
+# One entry per audio sample. `consent` must be deidentified|synthetic|partner.
+# Audio files are synced to the server, not committed to git.
+audio_root: audio
+items:
+  - id: sample_ultrasound
+    file: test.m4a
+    domain: ultrasound
+    consent: deidentified
+    duration_s: 140.14
+    tags: [medical, ru, dictated]
+  - id: sample_poem
+    file: test1.wav
+    ref: refs/test1.txt
+    domain: non-medical
+    consent: synthetic
+    duration_s: 11.29
+  - id: sample_english
+    file: test_en.wav
+    domain: non-medical
+    consent: synthetic
