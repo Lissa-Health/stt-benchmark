@@ -46,13 +46,6 @@ models:
     model: openai/gpt-4o-transcribe
     language: ru
     api_key_env: OPENROUTER_API_KEY
-  - id: openrouter_deepgram_nova3
-    kind: api
-    adapter: openrouter_speech
-    provider: OpenRouter
-    model: deepgram/nova-3
-    language: ru
-    api_key_env: OPENROUTER_API_KEY
   - id: openrouter_scribe_v2
     kind: api
     adapter: openrouter_speech
