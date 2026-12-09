@@ -49,7 +49,10 @@ class DeepgramAdapter(_ApiAdapter):
             "smart_format": "true",
             "punctuate": "true",
         }
-        params.update({k: str(v) for k, v in model.options.get("query", {}).items()})
+        params.update({
+            k: (str(v).lower() if isinstance(v, bool) else str(v))
+            for k, v in model.options.get("query", {}).items()
+        })
         t0 = time.perf_counter()
         with open(item.path, "rb") as fh:
             resp = requests.post(

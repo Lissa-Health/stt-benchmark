@@ -27,6 +27,15 @@ def _fmt(v: float | None, digits: int = 3) -> str:
 
 def build_report(jsonl_path: Path) -> str:
     rows = [json.loads(line) for line in jsonl_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    # A retried row can leave an earlier error in the JSONL: keep one row per
+    # (model, audio, cache key), preferring a success over a failure.
+    latest: dict[tuple, dict] = {}
+    for row in rows:
+        key = (row.get("model_id"), row.get("audio_id"), row.get("key"))
+        prev = latest.get(key)
+        if prev is None or (prev.get("error") and not row.get("error")):
+            latest[key] = row
+    rows = list(latest.values())
     by_model: dict[str, list[dict]] = defaultdict(list)
     for row in rows:
         if not row.get("error"):
