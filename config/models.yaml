@@ -39,13 +39,6 @@ models:
     language: ru
 
   # --- API-only providers ---
-  - id: openrouter_whisper_large_v3
-    kind: api
-    adapter: openrouter_speech
-    provider: OpenRouter
-    model: openai/whisper-large-v3
-    language: ru
-    api_key_env: OPENROUTER_API_KEY
   - id: openrouter_gpt4o_transcribe
     kind: api
     adapter: openrouter_speech
@@ -72,13 +65,6 @@ models:
     adapter: openrouter_speech
     provider: OpenRouter
     model: google/chirp-3
-    language: ru
-    api_key_env: OPENROUTER_API_KEY
-  - id: openrouter_qwen3_asr
-    kind: api
-    adapter: openrouter_speech
-    provider: OpenRouter
-    model: qwen/qwen3-asr-0.6b
     language: ru
     api_key_env: OPENROUTER_API_KEY
   - id: deepgram_nova3
