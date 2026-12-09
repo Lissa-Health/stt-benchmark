@@ -1,9 +1,9 @@
-# Contributing
+# Участие в разработке
 
-- Run the tests before pushing: `python3 -m unittest discover -s tests`.
-- Keep the adapter contract stable: local and API models return the same shape.
-- Never commit audio, patient data, provider keys or results containing either.
-  API keys are referenced by environment variable name only.
-- New datasets must be deidentified or openly licensed; update
-  `dataset/manifest.yaml` and state the license in the pull request.
-- Metrics changes need a test with a hand-computed expected value.
+- Перед пушем прогоняйте тесты: `python3 -m unittest discover -s tests`.
+- Держите контракт адаптеров стабильным: локальные и API-модели возвращают одну форму.
+- Никогда не коммитьте аудио, данные пациентов, ключи провайдеров или результаты,
+  содержащие то или другое. Ключи API упоминаются только именами env-переменных.
+- Новые датасеты должны быть деперсонализированными или открыто лицензированными;
+  обновите `dataset/manifest.yaml` и укажите лицензию в pull request.
+- Изменения метрик требуют теста с посчитанным вручную ожидаемым значением.

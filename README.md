@@ -2,27 +2,27 @@
 
 [![tests](https://github.com/Lissa-Health/stt-benchmark/actions/workflows/tests.yml/badge.svg)](https://github.com/Lissa-Health/stt-benchmark/actions/workflows/tests.yml)
 
-Reproducible benchmark harness for speech-to-text on Russian medical speech.
-One procedure, one output format and one metric set for self-hosted models and
-API-only providers.
+Воспроизводимый бенчмарк-харнесс для распознавания речи на русской медицинской речи.
+Одна процедура, один формат результатов и один набор метрик для self-hosted моделей
+и API-провайдеров.
 
-Built for the stage-1 speech-recognition work of a FASIE-funded R&D project
-(see [Funding and support](#funding-and-support)).
+Создан для работ этапа 1 по распознаванию речи в рамках НИОКР, поддержанного ФСИ
+(см. [Финансирование и поддержка](#финансирование-и-поддержка)).
 
-## What it measures
+## Что измеряется
 
-| Metric | Why it matters |
+| Метрика | Зачем нужна |
 |---|---|
-| WER / CER | overall accuracy after conservative Russian normalization |
-| `critical_recall` / `critical_precision` | numbers with units, dosages, percentages — values a clinician cannot lose |
-| `term_recall` | medical glossary terms present in the reference must survive |
-| `negation_missing` / `negation_extra` | "не повышена" must not become "повышена" |
-| latency, RTF, RAM | feasibility on CPU; RAM/load time come from the local service |
-| cost | `price_per_minute × duration` for API models |
+| WER / CER | общая точность после консервативной русской нормализации |
+| `critical_recall` / `critical_precision` | числа с единицами, дозировки, проценты — то, что клиницист не может потерять |
+| `term_recall` | медицинские термины из референса должны сохраниться |
+| `negation_missing` / `negation_extra` | «не повышена» не должно превратиться в «повышена» |
+| latency, RTF, RAM | реализуемость на CPU; RAM и время загрузки берутся у локального сервиса |
+| cost | `price_per_minute × duration` для API-моделей |
 
-The raw transcript is always stored next to the metrics, never replaced by them.
+Сырой транскрипт всегда сохраняется рядом с метриками и никогда ими не заменяется.
 
-## Architecture
+## Архитектура
 
 ```
 dataset/manifest.yaml ──► Runner ──► adapter (local HTTP | API | mock)
@@ -41,34 +41,34 @@ config/models.yaml ──────────┘                ▼
                                     results/report.md
 ```
 
-- **One adapter contract.** Every model returns the same `TranscriptionResult`.
-- **Local models** are called over the `stt-service` HTTP API (`POST /transcribe`);
-  the service owns weights and memory, the harness only measures.
-- **API-only models** are thin REST adapters (Deepgram, Azure Speech, OpenAI,
-  Yandex SpeechKit). They are enabled only when the provider key is present in
-  the environment; keys never live in configs or results.
-- **Resumable.** Rows are keyed by model config + audio hash + reference; a re-run
-  skips completed rows and retries only failures.
-- **PHI gate.** Manifest entries whose `consent` is not
-  `deidentified|synthetic|partner` are rejected before any request is made.
+- **Один контракт адаптера.** Любая модель возвращает один и тот же `TranscriptionResult`.
+- **Локальные модели** вызываются через HTTP API `stt-service` (`POST /transcribe`);
+  веса и память принадлежат сервису, харнесс только измеряет.
+- **API-модели** — тонкие REST-адаптеры (Deepgram, Azure Speech, OpenAI, Yandex SpeechKit).
+  Они включаются только при наличии ключа провайдера в окружении; ключи никогда не
+  попадают в конфиги или результаты.
+- **Возобновляемость.** Ключ строки — конфиг модели + хеш аудио + референс; повторный
+  запуск пропускает завершённое и ретраит только ошибки.
+- **PHI-гейт.** Записи манифеста с `consent`, отличным от `deidentified|synthetic|partner`,
+  отклоняются до любого запроса.
 
-## Install and run
+## Установка и запуск
 
 ```bash
 python3 -m pip install -r requirements.txt   # pyyaml, requests
 
-python3 -m bench.cli list-models             # shows configured / not-configured
+python3 -m bench.cli list-models             # configured / not-configured
 python3 -m bench.cli validate-dataset
 python3 -m bench.cli run --model mock --out results/mock.jsonl
 python3 -m bench.cli report --input results/mock.jsonl
-python3 -m unittest discover -s tests        # 14 tests, no network, no keys
+python3 -m unittest discover -s tests        # 14 тестов, без сети и ключей
 ```
 
-`list-models` marks API models `not-configured` until their key is exported.
+`list-models` помечает API-модели как `not-configured`, пока не выставлен их ключ.
 
-## Adding a model
+## Как добавить модель
 
-1. Add an entry to `config/models.yaml`:
+1. Добавьте запись в `config/models.yaml`:
 
 ```yaml
 - id: my_model
@@ -78,44 +78,44 @@ python3 -m unittest discover -s tests        # 14 tests, no network, no keys
   language: ru
 ```
 
-For a new provider, implement `Adapter.transcribe` in `bench/adapters/` and
-register it in `registry.py` (or `api.py` for a REST provider).
+Для нового провайдера реализуйте `Adapter.transcribe` в `bench/adapters/` и
+зарегистрируйте его в `registry.py` (или в `api.py` для REST-провайдера).
 
-## Dataset
+## Датасет
 
-`dataset/manifest.yaml` describes audio and references:
+`dataset/manifest.yaml` описывает аудио и референсы:
 
 ```yaml
 audio_root: audio
 items:
   - id: ultrasound-001
     file: ultrasound-001.m4a
-    ref: refs/ultrasound-001.txt   # optional, but required for WER
+    ref: refs/ultrasound-001.txt   # опционально, но нужно для WER
     domain: ultrasound
     consent: deidentified
     duration_s: 140.14
 ```
 
-Audio is never committed. Use deidentified recordings with consent; the harness
-enforces the consent gate. Annotation protocol and inter-annotator agreement are
-part of the surrounding research process, not of this repository.
+Аудио никогда не коммитится. Используйте деперсонализированные записи с согласием;
+харнесс проверяет это гейтом. Протокол разметки и inter-annotator agreement относятся
+к процессу исследования, а не к этому репозиторию.
 
-## Output
+## Результаты
 
-`results/run.jsonl` — one row per model × audio with text, reference, metrics,
-latency, RTF, metadata, error (if any) and cost. `bench.cli report` aggregates it
-into a Markdown table.
+`results/run.jsonl` — одна строка на модель × аудио: текст, референс, метрики,
+латентность, RTF, метаданные, ошибка (если была) и стоимость. `bench.cli report`
+собирает из этого Markdown-таблицу.
 
-## Funding and support
+## Финансирование и поддержка
 
 <img src="assets/fasie-logo.svg" alt="Фонд содействия инновациям" width="220">
 
-The work was supported by the Foundation for Assistance to Small Innovative
-Enterprises (FASIE, Фонд содействия инновациям) under the «Старт-ИИ-1» programme.
-The FASIE logo is a trademark of the Foundation, used in accordance with the grant
-agreement, and is not covered by the repository license.
+Работа выполнена при поддержке Фонда содействия инновациям (ФСИ) в рамках
+программы «Старт-ИИ-1». Логотип Фонда является товарным знаком Фонда,
+используется в соответствии с договором о гранте и не покрывается лицензией
+репозитория.
 
-## License
+## Лицензия
 
-Code is licensed under the [Apache License 2.0](LICENSE). Documentation and data
-formats are licensed under CC BY 4.0 unless stated otherwise. See [NOTICE](NOTICE).
+Код распространяется по [Apache License 2.0](LICENSE). Документация и форматы
+данных — по CC BY 4.0, если не указано иное. См. [NOTICE](NOTICE).
