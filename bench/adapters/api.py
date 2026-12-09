@@ -118,26 +118,26 @@ class OpenAISpeechAdapter(_ApiAdapter):
 
 
 class YandexSpeechKitAdapter(_ApiAdapter):
-    """Sync v1 recognize endpoint; requires mono PCM 16 kHz audio."""
+    """Sync v1 recognize endpoint; sends raw mono PCM 16 kHz."""
 
     adapter_name = "yandex_speechkit"
 
     def _pcm16k(self, path: str) -> str:
-        out = Path(tempfile.mkdtemp(prefix="stt-bench-")) / "audio.wav"
+        out = Path(tempfile.mkdtemp(prefix="stt-bench-")) / "audio.pcm"
         subprocess.run(
-            ["ffmpeg", "-y", "-loglevel", "error", "-i", path, "-ar", "16000", "-ac", "1", "-f", "wav", str(out)],
+            ["ffmpeg", "-y", "-loglevel", "error", "-i", path, "-ar", "16000", "-ac", "1", "-f", "s16le", str(out)],
             check=True,
         )
         return str(out)
 
     def transcribe(self, item: AudioItem, model: ModelConfig) -> TranscriptionResult:
         key = self._key(model)
-        wav = self._pcm16k(item.path)
+        pcm = self._pcm16k(item.path)
         t0 = time.perf_counter()
-        with open(wav, "rb") as fh:
+        with open(pcm, "rb") as fh:
             resp = requests.post(
                 model.endpoint or "https://stt.api.cloud.yandex.net/speech/v1/stt:recognize",
-                params={"lang": "ru-RU", "topic": "general"},
+                params={"lang": "ru-RU", "topic": "general", "format": "lpcm", "sampleRateHertz": "16000"},
                 headers={"Authorization": f"Api-Key {key}"},
                 data=fh,
                 timeout=float(model.options.get("timeout_s", 600)),
