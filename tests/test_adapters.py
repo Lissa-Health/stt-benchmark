@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from bench.adapters.api import AzureSpeechAdapter, DeepgramAdapter, OpenAISpeechAdapter
+from bench.adapters.api import AzureSpeechAdapter, DeepgramAdapter, OpenAISpeechAdapter, OpenRouterAdapter
 from bench.adapters.local_http import LocalHttpAdapter
 from bench.types import AudioItem, ModelConfig
 
@@ -16,6 +16,7 @@ class _FakeResponse:
     def __init__(self, payload: dict, status: int = 200) -> None:
         self._payload = payload
         self.status_code = status
+        self.headers: dict = {}
 
     def json(self) -> dict:
         return self._payload
@@ -72,6 +73,17 @@ class AdapterTest(unittest.TestCase):
             res = OpenAISpeechAdapter().transcribe(self.item, model)
         self.assertEqual(res.text, "ответ")
         self.assertEqual(post.call_args.kwargs["data"]["model"], "gpt-4o-transcribe")
+
+    def test_openrouter(self) -> None:
+        model = ModelConfig(id="or", kind="api", adapter="openrouter_speech", model="openai/whisper-large-v3", api_key_env="TEST_KEY")
+        fake = _FakeResponse({"text": "ответ", "usage": {"cost": 0.001, "seconds": 10}})
+        with patch("bench.adapters.api.requests.post", return_value=fake) as post:
+            res = OpenRouterAdapter().transcribe(self.item, model)
+        self.assertEqual(res.text, "ответ")
+        self.assertEqual(res.meta["api_cost_usd"], 0.001)
+        body = post.call_args.kwargs["json"]
+        self.assertEqual(body["model"], "openai/whisper-large-v3")
+        self.assertIn("input_audio", body)
 
 
 if __name__ == "__main__":

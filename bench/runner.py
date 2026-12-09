@@ -104,7 +104,10 @@ class Runner:
         row["key"] = key
         row["model_kind"] = model.kind
         row["domain"] = item.domain
-        if model.price_per_minute and item.duration_s:
+        api_cost = res.meta.get("api_cost_usd")
+        if api_cost is not None:
+            row["cost_usd"] = float(api_cost)
+        elif model.price_per_minute and item.duration_s:
             row["cost_usd"] = model.price_per_minute * item.duration_s / 60
         return row
 

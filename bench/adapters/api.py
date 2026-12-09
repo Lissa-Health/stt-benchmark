@@ -5,6 +5,7 @@ Adapters are intentionally thin: request -> text, latency is measured locally.
 """
 from __future__ import annotations
 
+import base64
 import json
 import os
 import subprocess
@@ -142,9 +143,48 @@ class YandexSpeechKitAdapter(_ApiAdapter):
         return self._result(item, model, resp.json().get("result", ""), t0)
 
 
+class OpenRouterAdapter(_ApiAdapter):
+    """OpenRouter unified STT endpoint (base64 JSON protocol)."""
+
+    adapter_name = "openrouter_speech"
+
+    def transcribe(self, item: AudioItem, model: ModelConfig) -> TranscriptionResult:
+        key = self._key(model)
+        audio = base64.b64encode(Path(item.path).read_bytes()).decode("ascii")
+        payload: dict = {
+            "model": model.model,
+            "input_audio": {"data": audio, "format": Path(item.path).suffix.lstrip(".").lower() or "wav"},
+        }
+        if model.language:
+            payload["language"] = model.language.split("-")[0]
+        payload.update(model.options.get("body", {}))
+        t0 = time.perf_counter()
+        resp = requests.post(
+            model.endpoint or "https://openrouter.ai/api/v1/audio/transcriptions",
+            headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+            json=payload,
+            timeout=float(model.options.get("timeout_s", 600)),
+        )
+        resp.raise_for_status()
+        data = resp.json()
+        usage = data.get("usage") or {}
+        return self._result(
+            item, model, data.get("text", ""), t0,
+            api_cost_usd=usage.get("cost"),
+            api_seconds=usage.get("seconds"),
+            generation_id=resp.headers.get("X-Generation-Id"),
+        )
+
+
 _ADAPTERS = {
     a.adapter_name: a
-    for a in (DeepgramAdapter, AzureSpeechAdapter, OpenAISpeechAdapter, YandexSpeechKitAdapter)
+    for a in (
+        DeepgramAdapter,
+        AzureSpeechAdapter,
+        OpenAISpeechAdapter,
+        YandexSpeechKitAdapter,
+        OpenRouterAdapter,
+    )
 }
 
 
