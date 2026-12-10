@@ -1,0 +1,39 @@
+# Golden literary audio set: audiobook excerpts aligned with the published book text.
+# audio.wav and ref.txt are copyrighted and stay local (see .gitignore); metadata is versioned.
+audio_root: .
+items:
+  - id: musashi-kniga-pyati-kolets-08
+    file: musashi-kniga-pyati-kolets-08/audio.wav
+    ref: musashi-kniga-pyati-kolets-08/ref.txt
+    domain: literature
+    consent: public  # published audiobook, no personal data; needs allow_consent=public
+    duration_s: 106.595
+    tags: [ru, audiobook, philosophy]
+  - id: abramov-grani-1961-05
+    file: abramov-grani-1961-05/audio.wav
+    ref: abramov-grani-1961-05/ref.txt
+    domain: literature
+    consent: public  # published audiobook, no personal data; needs allow_consent=public
+    duration_s: 280.58
+    tags: [ru, audiobook, esoteric]
+  - id: pelevin-vozvrashchenie-siney-borody-04
+    file: pelevin-vozvrashchenie-siney-borody-04/audio.wav
+    ref: pelevin-vozvrashchenie-siney-borody-04/ref.txt
+    domain: literature
+    consent: public  # published audiobook, no personal data; needs allow_consent=public
+    duration_s: 255.45
+    tags: [ru, audiobook, fiction]
+  - id: pelevin-iskusstvo-legkih-kasaniy-008
+    file: pelevin-iskusstvo-legkih-kasaniy-008/audio.wav
+    ref: pelevin-iskusstvo-legkih-kasaniy-008/ref.txt
+    domain: literature
+    consent: public  # published audiobook, no personal data; needs allow_consent=public
+    duration_s: 292.185
+    tags: [ru, audiobook, fiction]
+  - id: agni-yoga-ozarenie-1
+    file: agni-yoga-ozarenie-1/audio.wav
+    ref: agni-yoga-ozarenie-1/ref.txt
+    domain: literature
+    consent: public  # published audiobook, no personal data; needs allow_consent=public
+    duration_s: 605.685
+    tags: [ru, audiobook, philosophy]

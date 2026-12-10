@@ -33,7 +33,7 @@ class AudioItem:
     id: str
     path: str
     domain: str
-    consent: str  # deidentified | synthetic | partner
+    consent: str  # deidentified | synthetic | partner | public
     ref: str | None = None
     duration_s: float | None = None
     tags: tuple[str, ...] = ()

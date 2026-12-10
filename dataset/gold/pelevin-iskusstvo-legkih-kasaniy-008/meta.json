@@ -1,0 +1,29 @@
+{
+  "id": "pelevin-iskusstvo-legkih-kasaniy-008",
+  "book": {
+    "author": "Виктор Пелевин",
+    "title": "Искусство лёгких касаний",
+    "chapter": "трек 008 «Часть первая. Сатурн почти не виден_1»",
+    "reader": "Сергей Чонишвили",
+    "edition": "Союз, 2023",
+    "text_source": "https://flibusta.site/b/557725 (fb2)"
+  },
+  "source_audio": "/src/lissa-health/stt-benchmark/audio/Пелевин Виктор - Искусство легких касаний [Сергей Чонишвили]/008.mp3",
+  "segment": {
+    "start_s": 0.215,
+    "end_s": 292.4,
+    "duration_s": 292.185
+  },
+  "alignment": {
+    "method": "faster-whisper (small, ru) transcript fuzzy-matched to the book text",
+    "asr_model": "small",
+    "asr_word_coverage": 0.8771,
+    "ref_vs_asr_ratio": 0.9123,
+    "book_char_span": [
+      139478,
+      143071
+    ]
+  },
+  "created": "2026-12-10",
+  "rights": "audio.wav and ref.txt are copyrighted; they are not committed to the public repository"
+}

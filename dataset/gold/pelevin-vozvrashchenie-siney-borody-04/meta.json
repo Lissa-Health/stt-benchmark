@@ -1,0 +1,29 @@
+{
+  "id": "pelevin-vozvrashchenie-siney-borody-04",
+  "book": {
+    "author": "Виктор Пелевин",
+    "title": "Возвращение Синей Бороды",
+    "chapter": "трек 04",
+    "reader": "Ксения Собчак, Кирилл Радциг, Митя Лебедев",
+    "edition": "2024",
+    "text_source": "https://flibusta.su/book/445529-vozvrasenie-sinej-borody/read/"
+  },
+  "source_audio": "/src/lissa-health/stt-benchmark/audio/Виктор Пелевин - Возвращение Синей Бороды [Ксения Собчак, Кирилл Радциг, Митя Лебедев]/04.mp3",
+  "segment": {
+    "start_s": 0.0,
+    "end_s": 255.45,
+    "duration_s": 255.45
+  },
+  "alignment": {
+    "method": "faster-whisper (small, ru) transcript fuzzy-matched to the book text",
+    "asr_model": "small",
+    "asr_word_coverage": 0.8973,
+    "ref_vs_asr_ratio": 0.9106,
+    "book_char_span": [
+      26808,
+      29933
+    ]
+  },
+  "created": "2026-12-10",
+  "rights": "audio.wav and ref.txt are copyrighted; they are not committed to the public repository"
+}

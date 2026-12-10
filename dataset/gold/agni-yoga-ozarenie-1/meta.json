@@ -1,0 +1,29 @@
+{
+  "id": "agni-yoga-ozarenie-1",
+  "book": {
+    "author": "Агни Йога (Е. И. Рерих)",
+    "title": "Листы сада Мории. Озарение",
+    "chapter": "часть 1",
+    "reader": "аудиокнига [5U3b9v1nACA]",
+    "edition": "копия парижского издания 1925",
+    "text_source": "https://ay-books.roerich.com/ozarenie/ozaren1.htm"
+  },
+  "source_audio": "/src/lissa-health/stt-benchmark/audio/Агни Йога/2.1. Агни Йога. книга вторая, Листы Сада М, Озарение,ч.1, Аудиокнига [5U3b9v1nACA].mp3",
+  "segment": {
+    "start_s": 6.965,
+    "end_s": 612.65,
+    "duration_s": 605.685
+  },
+  "alignment": {
+    "method": "faster-whisper (small, ru) transcript fuzzy-matched to the book text",
+    "asr_model": "small",
+    "asr_word_coverage": 0.9029,
+    "ref_vs_asr_ratio": 0.911,
+    "book_char_span": [
+      0,
+      5895
+    ]
+  },
+  "created": "2026-12-10",
+  "rights": "audio.wav and ref.txt are copyrighted; they are not committed to the public repository"
+}

@@ -4,3 +4,7 @@ results/
 __pycache__/
 *.pyc
 .venv/
+
+# Golden literary set: audio and book reference texts are copyrighted
+dataset/gold/*/audio.wav
+dataset/gold/*/ref.txt

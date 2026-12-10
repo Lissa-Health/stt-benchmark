@@ -56,6 +56,25 @@ class MedicalTest(unittest.TestCase):
         self.assertAlmostEqual(m["term_recall"] or 0, 0.5)
 
 
+class DatasetConsentTest(unittest.TestCase):
+    def test_public_consent_is_opt_in(self) -> None:
+        from bench.config import load_dataset
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "audio").mkdir()
+            (root / "audio" / "a.wav").write_bytes(b"fake-audio")
+            manifest = {
+                "audio_root": "audio",
+                "items": [{"id": "a", "file": "a.wav", "domain": "test", "consent": "public"}],
+            }
+            (root / "manifest.yaml").write_text(yaml.safe_dump(manifest), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                load_dataset(root / "manifest.yaml")
+            items = load_dataset(root / "manifest.yaml", allow_consent=("public",))
+            self.assertEqual([i.id for i in items], ["a"])
+
+
 class RunnerMockTest(unittest.TestCase):
     def test_run_and_resume(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

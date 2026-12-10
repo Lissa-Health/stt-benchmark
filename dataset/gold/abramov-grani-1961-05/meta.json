@@ -1,0 +1,29 @@
+{
+  "id": "abramov-grani-1961-05",
+  "book": {
+    "author": "Борис Абрамов",
+    "title": "Грани Агни-Йоги. 1961",
+    "chapter": "трек 005 (записи января 1961)",
+    "reader": "BIGBAG",
+    "edition": "Алгим, Новосибирск",
+    "text_source": "https://roerich-lib.ru/images/books/grany/1961/grany-1961.epub"
+  },
+  "source_audio": "/src/lissa-health/stt-benchmark/audio/Абрамов Борис - Грани Агни-Йоги 1961_1972 (bigbag)/1961/61_005.mp3",
+  "segment": {
+    "start_s": 1.51,
+    "end_s": 282.09,
+    "duration_s": 280.58
+  },
+  "alignment": {
+    "method": "faster-whisper (small, ru) transcript fuzzy-matched to the book text",
+    "asr_model": "small",
+    "asr_word_coverage": 0.9559,
+    "ref_vs_asr_ratio": 0.955,
+    "book_char_span": [
+      9336,
+      12771
+    ]
+  },
+  "created": "2026-12-10",
+  "rights": "audio.wav and ref.txt are copyrighted; they are not committed to the public repository"
+}

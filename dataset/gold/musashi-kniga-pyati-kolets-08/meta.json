@@ -1,0 +1,29 @@
+{
+  "id": "musashi-kniga-pyati-kolets-08",
+  "book": {
+    "author": "Миямото Мусаси",
+    "title": "Книга пяти колец",
+    "chapter": "Достоинства стратегии длинного меча (трек 08)",
+    "reader": "Александр Ф. Скляр",
+    "edition": "Союз, 2006",
+    "text_source": "https://flibusta.su/book/132022-kniga-pyati-kolets-sbornik/read/"
+  },
+  "source_audio": "/src/lissa-health/stt-benchmark/audio/Миямото Мусаси - Книга пяти колец [А. Ф. Скляр, 2006, 320 kbps]/Книга пяти колец - 08. Достоинства стратегии длинного меча.mp3",
+  "segment": {
+    "start_s": 0.295,
+    "end_s": 106.89,
+    "duration_s": 106.595
+  },
+  "alignment": {
+    "method": "faster-whisper (small, ru) transcript fuzzy-matched to the book text",
+    "asr_model": "small",
+    "asr_word_coverage": 0.9253,
+    "ref_vs_asr_ratio": 0.9314,
+    "book_char_span": [
+      34664,
+      35921
+    ]
+  },
+  "created": "2026-12-10",
+  "rights": "audio.wav and ref.txt are copyrighted; they are not committed to the public repository"
+}
