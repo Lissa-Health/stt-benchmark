@@ -16,6 +16,7 @@
       <label class="reviewer-label">Разметчик
         <input id="reviewer" type="text" placeholder="Ваше имя" autocomplete="off">
       </label>
+      <button id="help" class="button ghost" type="button">Как размечать</button>
       <a id="export" class="button ghost" href="api.php?action=export" download>Экспорт JSONL</a>
     </div>
   </header>
@@ -68,6 +69,8 @@
 
     <section class="field">
       <label for="ref">Референсный текст (правится)</label>
+      <p class="field-hint">Дословно по речи: числа цифрами с единицами, термины как произнесено,
+        непонятное — <b>[нрзб]</b>. Имена и данные пациентов НЕ записывать (статус reject).</p>
       <textarea id="ref" spellcheck="true" rows="10"></textarea>
       <div class="field-foot">
         <span id="word-count"></span>
@@ -110,6 +113,37 @@
       <span id="history" class="history"></span>
     </section>
   </template>
+
+  <dialog id="help-dialog">
+    <h2>Как размечать</h2>
+    <ol>
+      <li><b>Выберите отрезок слева</b> и прослушайте его целиком в плеере.</li>
+      <li>Если что-то непонятно или нужен контекст — нажмите
+        <b>«Открыть видео в RuTube на этом месте»</b>: откроется исходная запись ровно с этого
+        момента, там бывают слайды, демонстрации и написанные термины.</li>
+      <li><b>Исправьте текст</b> в поле «Референсный текст» так, чтобы он дословно совпадал с речью:
+        <ul>
+          <li>сохраняйте все слова, повторы и оговорки; междометия-запинки («э-э», «мм») не записывайте;</li>
+          <li>числа — цифрами с единицами: <code>158 уд/мин</code>, <code>1,2 мм</code>, <code>12 %</code>, <code>34 года</code>;</li>
+          <li>термины и аббревиатуры — как произнесено: <code>УЗИ</code>, <code>TIRADS</code>, <code>NODE-RADS</code>;</li>
+          <li>пунктуация обычная; не перефразировать и не «улучшать» речь.</li>
+        </ul>
+      </li>
+      <li>Непонятное слово — <code>[нрзб]</code>, а время и детали — в «Замечания».</li>
+      <li><b>PHI:</b> слышны имя пациента, дата рождения, адрес и т. п. или запись неразборчива —
+        поставьте статус <b>reject</b> и напишите причину. Такие данные в текст не вносите.</li>
+      <li>Укажите <b>спикера</b> (<code>spk_01</code>, <code>spk_02</code>, …): один голос — один id.</li>
+      <li>Выберите <b>статус</b>: <b>ok</b> — готово; <b>reject</b> — PHI/шум;
+        <b>нужен второй слушатель</b> — сомнительное место.</li>
+      <li><b>Сохраните</b> кнопкой или <kbd>Ctrl+Enter</kbd>. Каждый 10-й отрезок помечен <b>IAA</b>:
+        его независимо размечает второй врач, поэтому не смотрите чужие правки.</li>
+    </ol>
+    <p class="field-hint">Горячие клавиши: <kbd>Ctrl+Enter</kbd> — сохранить, <kbd>Alt+←</kbd>/<kbd>Alt+→</kbd> — предыдущий/следующий отрезок.</p>
+    <div class="actions">
+      <button id="help-close" class="button primary" type="button">Понятно</button>
+      <a class="button ghost" href="README.md" target="_blank">Полный протокол</a>
+    </div>
+  </dialog>
 
   <script src="app.js" type="module"></script>
 </body>

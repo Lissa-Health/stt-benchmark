@@ -140,6 +140,22 @@ textarea { resize: vertical; min-height: 80px; }
 
 .draft { color: var(--muted); background: #f2f4f8; border-radius: 8px; padding: 10px; margin: 8px 0 0; }
 summary { cursor: pointer; color: var(--muted); }
+.field-hint { margin: 0 0 8px; color: var(--muted); font-size: 12px; }
+
+dialog {
+  max-width: 720px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px 24px;
+  color: var(--ink);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+dialog::backdrop { background: rgba(15, 20, 30, 0.45); }
+dialog h2 { margin-top: 0; }
+dialog li { margin-bottom: 8px; }
+dialog ul { margin: 6px 0 0; }
+dialog code, kbd { background: #eef2f8; border-radius: 4px; padding: 0 4px; font-size: 12px; }
+dialog .actions { justify-content: flex-end; }
 
 .terms { grid-template-columns: 1fr 1fr; gap: 20px; display: grid; }
 .terms h3 { margin: 0 0 6px; font-size: 13px; color: var(--muted); font-weight: 600; }

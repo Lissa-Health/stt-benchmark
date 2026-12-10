@@ -18,16 +18,26 @@ async function api(action, params = {}, options = {}) {
   for (const [k, v] of Object.entries(params)) {
     if (v !== undefined && v !== null && v !== '') url.searchParams.set(k, v);
   }
-  const res = await fetch(url, options);
-  if (!res.ok) {
-    let message = `${res.status}`;
+  const attempts = options.method && options.method !== 'GET' ? 1 : 3;
+  let lastError;
+  for (let attempt = 0; attempt < attempts; attempt++) {
     try {
-      const body = await res.json();
-      message = body.error || message;
-    } catch (_) { /* keep status */ }
-    throw new Error(message);
+      const res = await fetch(url, options);
+      if (!res.ok) {
+        let message = `${res.status}`;
+        try {
+          const body = await res.json();
+          message = body.error || message;
+        } catch (_) { /* keep status */ }
+        throw new Error(message);
+      }
+      return await res.json();
+    } catch (err) {
+      lastError = err;
+      if (attempt + 1 < attempts) await new Promise((r) => setTimeout(r, 500 * (attempt + 1)));
+    }
   }
-  return res.json();
+  throw lastError;
 }
 
 function reviewer() {
@@ -250,6 +260,17 @@ async function save() {
 function bindGlobal() {
   $('reviewer').value = reviewer();
   $('reviewer').addEventListener('change', (e) => setReviewer(e.target.value));
+
+  const helpDialog = $('help-dialog');
+  $('help').addEventListener('click', () => helpDialog.showModal());
+  $('help-close').addEventListener('click', () => {
+    helpDialog.close();
+    localStorage.setItem('stt-annotator.help-seen', '1');
+  });
+  if (!localStorage.getItem('stt-annotator.help-seen')) {
+    helpDialog.showModal();
+    localStorage.setItem('stt-annotator.help-seen', '1');
+  }
   $('filter-source').addEventListener('change', (e) => { state.filters.source = e.target.value; renderList(); });
   $('filter-status').addEventListener('change', (e) => { state.filters.status = e.target.value; renderList(); });
   $('filter-text').addEventListener('input', (e) => { state.filters.text = e.target.value; renderList(); });
