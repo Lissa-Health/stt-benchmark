@@ -60,13 +60,11 @@ php -S 127.0.0.1:8099 -t .
 		root * /opt/lissa-health/stt-annotator
 		php_fastcgi unix//run/php/php8.5-fpm.sock
 		file_server
-		basicauth {
-			doctor <bcrypt-hash>
-		}
 	}
 ```
 
-Хеш пароля: `caddy hash-password --plaintext '<пароль>'`.
+Страница открыта без авторизации (по решению владельца). Если понадобится закрыть:
+добавить в блок `basicauth { doctor <bcrypt-hash> }`, хеш — `caddy hash-password --plaintext '<пароль>'`.
 4. `sudo caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile && sudo systemctl reload caddy`
 5. Проверка: `curl -u doctor:<пароль> https://dev.lissa-health.com/annotation/api.php?action=health`
 
