@@ -79,9 +79,6 @@
     </section>
 
     <section class="field-row">
-      <label>Спикер
-        <input id="speaker" type="text" placeholder="spk_01">
-      </label>
       <label>Статус
         <select id="status">
           <option value="in_progress">в работе</option>
@@ -134,7 +131,6 @@
       <li>Непонятное слово — <code>[нрзб]</code>, а время и детали — в «Замечания».</li>
       <li><b>PHI:</b> слышны имя пациента, дата рождения, адрес и т. п. или запись неразборчива —
         поставьте статус <b>reject</b> и напишите причину. Такие данные в текст не вносите.</li>
-      <li>Укажите <b>спикера</b> (<code>spk_01</code>, <code>spk_02</code>, …): один голос — один id.</li>
       <li>Выберите <b>статус</b>: <b>ok</b> — готово; <b>reject</b> — PHI/шум;
         <b>нужен второй слушатель</b> — сомнительное место.</li>
       <li><b>Сохраните</b> кнопкой или <kbd>Ctrl+Enter</kbd>. Каждый 10-й отрезок помечен <b>IAA</b>:
@@ -143,7 +139,6 @@
     <p class="field-hint">Горячие клавиши: <kbd>Ctrl+Enter</kbd> — сохранить, <kbd>Alt+←</kbd>/<kbd>Alt+→</kbd> — предыдущий/следующий отрезок.</p>
     <div class="actions">
       <button id="help-close" class="button primary" type="button">Понятно</button>
-      <a class="button ghost" href="README.md" target="_blank">Полный протокол</a>
     </div>
   </dialog>
 

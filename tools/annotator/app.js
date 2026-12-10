@@ -76,7 +76,7 @@ function renderList() {
     if (status === 'unannotated' && cls) continue;
     if (status && status !== 'unannotated' && cls !== status) continue;
     if (text) {
-      const hay = `${segment.id} ${segment.source_title} ${segment.speaker || ''}`.toLowerCase();
+      const hay = `${segment.id} ${segment.source_title}`.toLowerCase();
       if (!hay.includes(text.toLowerCase())) continue;
     }
     shown++;
@@ -145,7 +145,7 @@ function renderEditor(res) {
 
   const segment = res.segment;
   $('seg-title').textContent = `${segment.id} · ${segment.source_title}`;
-  $('seg-meta').textContent = `${segment.timecode} · ${formatDuration(segment.duration_s)} · предв. спикер: ${segment.speaker || '—'}${segment.iaa ? ' · IAA (второй разметчик)' : ''}`;
+  $('seg-meta').textContent = `${segment.timecode} · ${formatDuration(segment.duration_s)}${segment.iaa ? ' · IAA (второй разметчик)' : ''}`;
 
   const player = $('player');
   player.src = `data/segments/${encodeURIComponent(segment.id)}/audio.wav`;
@@ -159,7 +159,6 @@ function renderEditor(res) {
   const backup = localStorage.getItem(draftKey(segment.id));
   const ref = $('ref');
   ref.value = saved?.ref_text ?? backup ?? res.draft ?? '';
-  $('speaker').value = saved?.speaker || segment.speaker || '';
   $('status').value = saved?.status || 'in_progress';
   $('notes').value = saved?.notes || '';
 
@@ -233,7 +232,6 @@ async function save() {
         id: state.current.id,
         reviewer: name,
         ref_text: $('ref').value,
-        speaker: $('speaker').value,
         status: $('status').value,
         notes: $('notes').value,
       }),
