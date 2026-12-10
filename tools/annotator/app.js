@@ -263,14 +263,7 @@ function bindGlobal() {
 
   const helpDialog = $('help-dialog');
   $('help').addEventListener('click', () => helpDialog.showModal());
-  $('help-close').addEventListener('click', () => {
-    helpDialog.close();
-    localStorage.setItem('stt-annotator.help-seen', '1');
-  });
-  if (!localStorage.getItem('stt-annotator.help-seen')) {
-    helpDialog.showModal();
-    localStorage.setItem('stt-annotator.help-seen', '1');
-  }
+  $('help-close').addEventListener('click', () => helpDialog.close());
   $('filter-source').addEventListener('change', (e) => { state.filters.source = e.target.value; renderList(); });
   $('filter-status').addEventListener('change', (e) => { state.filters.status = e.target.value; renderList(); });
   $('filter-text').addEventListener('input', (e) => { state.filters.text = e.target.value; renderList(); });
