@@ -8,3 +8,6 @@ __pycache__/
 # Golden literary set: audio and book reference texts are copyrighted
 dataset/gold/*/audio.wav
 dataset/gold/*/ref.txt
+
+# Conference sources, cut segments and reference texts stay local
+audio/
