@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Разметка STT набора</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Разметка STT набора</h1>
+      <span id="progress" class="progress"></span>
+    </div>
+    <div class="topbar-actions">
+      <label class="reviewer-label">Разметчик
+        <input id="reviewer" type="text" placeholder="Ваше имя" autocomplete="off">
+      </label>
+      <a id="export" class="button ghost" href="api.php?action=export" download>Экспорт JSONL</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="filters">
+        <select id="filter-source"><option value="">Все источники</option></select>
+        <select id="filter-status">
+          <option value="">Все статусы</option>
+          <option value="unannotated">Не размечено</option>
+          <option value="ok">ok</option>
+          <option value="reject">reject</option>
+          <option value="needs_second_listener">нужен второй слушатель</option>
+        </select>
+        <input id="filter-text" type="search" placeholder="Поиск по id/источнику">
+      </div>
+      <ol id="segment-list" class="segment-list"></ol>
+    </aside>
+
+    <main class="editor" id="editor">
+      <p class="hint">Выберите отрезок слева.</p>
+    </main>
+  </div>
+
+  <template id="editor-template">
+    <section class="segment-head">
+      <div>
+        <h2 id="seg-title"></h2>
+        <p class="seg-meta" id="seg-meta"></p>
+      </div>
+      <div class="seg-nav">
+        <button id="prev" class="button ghost" title="Предыдущий (Alt+←)">←</button>
+        <button id="next" class="button ghost" title="Следующий (Alt+→)">→</button>
+        <span id="save-state" class="save-state"></span>
+      </div>
+    </section>
+
+    <section class="player-row">
+      <audio id="player" controls preload="none"></audio>
+      <a id="source-link" class="button" target="_blank" rel="noopener">Открыть видео в RuTube на этом месте</a>
+    </section>
+
+    <section class="field">
+      <details id="draft-box">
+        <summary>Черновой транскрипт ASR (не редактируется)</summary>
+        <p id="draft" class="draft"></p>
+      </details>
+    </section>
+
+    <section class="field">
+      <label for="ref">Референсный текст (правится)</label>
+      <textarea id="ref" spellcheck="true" rows="10"></textarea>
+      <div class="field-foot">
+        <span id="word-count"></span>
+        <button id="restore-draft" class="button ghost small">Вставить черновик заново</button>
+      </div>
+    </section>
+
+    <section class="field-row">
+      <label>Спикер
+        <input id="speaker" type="text" placeholder="spk_01">
+      </label>
+      <label>Статус
+        <select id="status">
+          <option value="in_progress">в работе</option>
+          <option value="ok">ok</option>
+          <option value="reject">reject (PHI/шум)</option>
+          <option value="needs_second_listener">нужен второй слушатель</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="field">
+      <label for="notes">Замечания</label>
+      <textarea id="notes" rows="2" placeholder="Например: имя пациента на 00:41, отрезок отклонить"></textarea>
+    </section>
+
+    <section class="field terms">
+      <div>
+        <h3>Термины-кандидаты</h3>
+        <div id="terms" class="chips"></div>
+      </div>
+      <div>
+        <h3>Числа и единицы</h3>
+        <div id="numbers" class="chips"></div>
+      </div>
+    </section>
+
+    <section class="actions">
+      <button id="save" class="button primary">Сохранить (Ctrl+Enter)</button>
+      <span id="history" class="history"></span>
+    </section>
+  </template>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
