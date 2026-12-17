@@ -53,7 +53,10 @@ php -S 127.0.0.1:8099 -t .
 
 1. `rsync -az --exclude storage ./ ubuntu@rigel.lissa-health.com:/opt/lissa-health/stt-annotator/`
 2. `sudo mkdir -p /opt/lissa-health/stt-annotator/storage/annotations && sudo chown -R www-data:www-data /opt/lissa-health/stt-annotator/storage`
-3. В `/etc/caddy/conf.d/dev.lissa-health.com.caddy` добавить:
+3. Блок `/annotation/*` уже есть в версионируемом конфиге
+   `/src/lissa-health/backend/docker/compose/server/rigel/caddy/conf.d/dev.lissa-health.com.caddy`.
+   Не редактировать `/etc/caddy/conf.d/dev.lissa-health.com.caddy` на rigel вручную напрямую:
+   синхронизация конфига перезаписывает хост из репозитория. Правки вносить в репозиторий:
 
 ```
 	handle_path /annotation/* {
