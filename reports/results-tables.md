@@ -79,6 +79,13 @@
 | Параметры Deepgram | `deepgram_nova3` (10) | выкл. diarize/punctuate/smart_format | 0.096 → **0.113** | 0.042 → 0.074 | 1.000 → 1.000 | 0.506/0.625 → 0/0 | 0.023 → 0.021 | 2.65 → 2.30 | на 10 отрезках plain хуже (было 0.041 vs 0.053 на 3); оставить дефолты |
 | Диаризация «Врач/Пациент» | — | 10 диалогов | — | — | — | — | — | — | не выполнена: в наборе 29 монологов, нет 10 диалогов |
 
+## Адаптация моделей (шум, диалоги, термины)
+
+- **Открытые веса, дообучение на аудио+тексте:** GigaAM v4 RNN-T/CTC и Multilingual v2 (MIT; рецепты CTC/RNN-T/SSL на PyTorch Lightning в `salute-developers/GigaAM`), Whisper (MIT; Hugging Face/LoRA, CT2), Parakeet v3 (CC-BY-4.0; NeMo), T-One (Apache-2.0; открытая архитектура, меньше готовых рецептов), Vosk (Kaldi-рецепты, практически нецелесообразно).
+- **Только текстовая адаптация без дообучения весов:** Whisper `initial_prompt` (осторожно: на Podlodka prompt с hotwords дал 17/29 пустых ответов), LLM-пост-коррекция (WER 0,110 → 0,094 на GigaAM v3 RNN-T), keyterms/phrase list: Deepgram Nova-3 (~100 терминов), ElevenLabs Scribe v2 (до 1000 batch), Azure/MAI-Transcribe-2.5 phrase list (MAI в Azure — до 10 000 слов), OpenAI `prompt`/`keywords` (~224 токена), Yandex SpeechKit — расширение модели по запросу провайдера.
+- **Диаризация для будущих диалогов:** Deepgram (`diarize=true`), ElevenLabs, Azure — в API; для self-hosted — внешний модуль (pyannote.audio/NeMo) к GigaAM/Whisper.
+- **Приоритет для дообучения:** GigaAM v4/Multilingual v2 (основной, MIT, русскоязычный), Whisper (второй, GPU); Parakeet v3 — альтернатива; облачные API — fallback и keyterms. Для шумного среза и диалогов нужны отдельные данные с согласиями, отложенная выборка и контроль critical recall/negation.
+
 ## Рекомендация по выбору модели
 
 - **Primary (realtime/CPU-бюджет RTF<0.3):** `gigaam_v4_rnnt` — WER 0.082, RTF 0.121, peak RAM 3006 MB.

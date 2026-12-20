@@ -31,6 +31,10 @@
 - Лучшее качество — **GigaAM Multilingual v2 RNN-T** (WER 7,25 %, но RTF 0,419 и 6,7 ГБ — batch-вариант).
 - Лучший облачный API на 10 отрезках — **Microsoft MAI-Transcribe-2.5** (WER 8,6 %, ~$0,10/час).
 
+## Адаптация под медицинскую речь
+
+Для будущих экспериментов с шумным звуком, диалогами и терминологией важны модели, которые можно дообучать: **GigaAM v4 / Multilingual v2** (MIT, рецепты дообучения CTC/RNN-T/SSL в `salute-developers/GigaAM`) и **Whisper** (MIT, fine-tuning через Hugging Face/LoRA); **Parakeet v3** (CC-BY-4.0, NeMo) — альтернатива. Текстовая адаптация без обучения весов: LLM-пост-коррекция и keyterms/phrase list у облачных API (Deepgram, ElevenLabs, Azure/MAI, OpenAI, Yandex). Подробная таблица — в [benchmark-report.md](benchmark-report.md#9-адаптация-моделей-что-можно-дообучить-под-медицинскую-речь) и [results-tables.md](results-tables.md#адаптация-моделей-шум-диалоги-термины).
+
 ## Воспроизведение
 
 ```bash
