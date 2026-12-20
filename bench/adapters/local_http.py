@@ -35,6 +35,8 @@ class LocalHttpAdapter:
                 "rtf": data.get("rtf"),
                 "rss_mb": data.get("rss_mb"),
                 "peak_mb": data.get("peak_mb"),
+                "cpu_s": data.get("cpu_s"),
+                "cpu_percent": data.get("cpu_percent"),
                 "duration_s": data.get("duration"),
             },
         )

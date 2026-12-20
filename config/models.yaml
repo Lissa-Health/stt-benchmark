@@ -22,6 +22,26 @@ models:
     endpoint: ${STT_SERVICE_URL:-http://127.0.0.1:9090}
     model: gigaam_v3_e2e_ctc
     language: ru
+  - id: gigaam_v4_rnnt
+    kind: local_http
+    endpoint: ${STT_SERVICE_URL:-http://127.0.0.1:9090}
+    model: gigaam_v4_rnnt
+    language: ru
+  - id: gigaam_v4_ctc
+    kind: local_http
+    endpoint: ${STT_SERVICE_URL:-http://127.0.0.1:9090}
+    model: gigaam_v4_ctc
+    language: ru
+  - id: gigaam_multilingual_v2_rnnt
+    kind: local_http
+    endpoint: ${STT_SERVICE_URL:-http://127.0.0.1:9090}
+    model: gigaam_multilingual_v2_rnnt
+    language: ru
+  - id: whisper_coriollon
+    kind: local_http
+    endpoint: ${STT_SERVICE_URL:-http://127.0.0.1:9090}
+    model: whisper_coriollon
+    language: ru
   - id: parakeet_v3
     kind: local_http
     endpoint: ${STT_SERVICE_URL:-http://127.0.0.1:9090}
@@ -59,6 +79,7 @@ models:
     provider: OpenRouter
     model: google/chirp-3
     language: ru
+    chunk_seconds: 50
     api_key_env: OPENROUTER_API_KEY
   - id: deepgram_nova3
     kind: api
@@ -92,8 +113,26 @@ models:
     provider: Yandex SpeechKit
     model: general
     language: ru-RU
+    chunk_seconds: 29
     api_key_env: YANDEX_SPEECHKIT_API_KEY
     price_per_minute: 0.0025
+
+  - id: deepgram_nova3_medical
+    kind: api
+    adapter: deepgram
+    provider: Deepgram
+    model: nova-3-medical
+    language: multi
+    api_key_env: DEEPGRAM_API_KEY
+    price_per_minute: 0.0092
+    query: {diarize: true}
+  - id: cohere_transcribe_v2
+    kind: api
+    adapter: openrouter_speech
+    provider: OpenRouter
+    model: cohere/transcribe-2
+    language: ru
+    api_key_env: OPENROUTER_API_KEY
 
   # --- deterministic adapter for harness tests ---
   - id: mock

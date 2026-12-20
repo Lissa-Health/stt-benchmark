@@ -26,8 +26,17 @@ Each segment directory under `audio/medical/rutube/<id>/kit/<seg_id>/` holds:
 
 ## Status
 
-- Drafts are machine transcripts (`faster-whisper small`, ru) — they must be
-  corrected by a doctor before use as references.
+- 30 segments were doctor-annotated in the web annotator (2026-12-18..20);
+  each `ref.txt` in the kits is the accepted revision (IAA segments adjudicated).
+- The manifest lists the **29 accepted** segments. Excluded from the set:
+  - `cardio-05` — `status=reject` (Ruslan, 2026-12-20): «очень много шума и
+    плохо слышно»; first listener Мелисса М marked `needs_second_listener`
+    («Неразборчивая речь [нрзб] - на 1:05-1:09»).
+  - `uzd-2025-p1-t07`, `uzd-2025-p1-t08`, `uzd-2025-p2-t05`,
+    `uzd-2025-p2-t06`, `uzd-2025-p2-t07`, `onco-s1-07`, `pediatriya-07`,
+    `pediatriya-08` — never annotated (not part of the 30 reviewed segments).
+- Drafts were machine transcripts (`faster-whisper small`, ru); `draft.txt` is
+  kept for history, `ref.txt` is the reviewed reference.
 - Speakers are provisional (`spk_XX`); the annotator confirms them.
 - Segments flagged with identifiers must be rejected (protocol rule 7).
 

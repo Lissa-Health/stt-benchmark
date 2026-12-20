@@ -5,7 +5,7 @@ audio_root: ../../audio/medical/rutube
 items:
 - id: uzd-2025-p2-d01
   file: 0644748adc598896ac47a81dbde7c55e/kit/uzd-2025-p2-d01/audio.wav
-  ref: 0644748adc598896ac47a81dbde7c55e/kit/uzd-2025-p2-d01/ref.txt
+  ref: ../../audio/medical/rutube/0644748adc598896ac47a81dbde7c55e/kit/uzd-2025-p2-d01/ref.txt
   domain: medical
   consent: public
   duration_s: 137.87
@@ -13,15 +13,14 @@ items:
   - ru
   - conference
   source_url: https://rutube.ru/video/0644748adc598896ac47a81dbde7c55e/
-  source_title: Научно-практическая конференция "Актуальные вопросы ультразвуковой
-    диагностики" 2 часть
+  source_title: Научно-практическая конференция "Актуальные вопросы ультразвуковой диагностики" 2 часть
   timecode: 02:21:17
   cut_start_s: 8477.67
   cut_end_s: 8615.54
   speaker_provisional: spk_mixed
 - id: uzd-2025-p2-d02
   file: 0644748adc598896ac47a81dbde7c55e/kit/uzd-2025-p2-d02/audio.wav
-  ref: 0644748adc598896ac47a81dbde7c55e/kit/uzd-2025-p2-d02/ref.txt
+  ref: ../../audio/medical/rutube/0644748adc598896ac47a81dbde7c55e/kit/uzd-2025-p2-d02/ref.txt
   domain: medical
   consent: public
   duration_s: 134.01
@@ -29,15 +28,14 @@ items:
   - ru
   - conference
   source_url: https://rutube.ru/video/0644748adc598896ac47a81dbde7c55e/
-  source_title: Научно-практическая конференция "Актуальные вопросы ультразвуковой
-    диагностики" 2 часть
+  source_title: Научно-практическая конференция "Актуальные вопросы ультразвуковой диагностики" 2 часть
   timecode: 02:28:56
   cut_start_s: 8936.44
   cut_end_s: 9070.45
   speaker_provisional: spk_07
 - id: uzd-2025-p2-t01
   file: 0644748adc598896ac47a81dbde7c55e/kit/uzd-2025-p2-t01/audio.wav
-  ref: 0644748adc598896ac47a81dbde7c55e/kit/uzd-2025-p2-t01/ref.txt
+  ref: ../../audio/medical/rutube/0644748adc598896ac47a81dbde7c55e/kit/uzd-2025-p2-t01/ref.txt
   domain: medical
   consent: public
   duration_s: 137.84
@@ -45,15 +43,14 @@ items:
   - ru
   - conference
   source_url: https://rutube.ru/video/0644748adc598896ac47a81dbde7c55e/
-  source_title: Научно-практическая конференция "Актуальные вопросы ультразвуковой
-    диагностики" 2 часть
+  source_title: Научно-практическая конференция "Актуальные вопросы ультразвуковой диагностики" 2 часть
   timecode: 00:02:54
   cut_start_s: 174.49
   cut_end_s: 312.33
   speaker_provisional: spk_01
 - id: uzd-2025-p2-t02
   file: 0644748adc598896ac47a81dbde7c55e/kit/uzd-2025-p2-t02/audio.wav
-  ref: 0644748adc598896ac47a81dbde7c55e/kit/uzd-2025-p2-t02/ref.txt
+  ref: ../../audio/medical/rutube/0644748adc598896ac47a81dbde7c55e/kit/uzd-2025-p2-t02/ref.txt
   domain: medical
   consent: public
   duration_s: 123.53
@@ -61,15 +58,14 @@ items:
   - ru
   - conference
   source_url: https://rutube.ru/video/0644748adc598896ac47a81dbde7c55e/
-  source_title: Научно-практическая конференция "Актуальные вопросы ультразвуковой
-    диагностики" 2 часть
+  source_title: Научно-практическая конференция "Актуальные вопросы ультразвуковой диагностики" 2 часть
   timecode: 00:32:30
   cut_start_s: 1950.72
   cut_end_s: 2074.25
   speaker_provisional: spk_02
 - id: uzd-2025-p2-t03
   file: 0644748adc598896ac47a81dbde7c55e/kit/uzd-2025-p2-t03/audio.wav
-  ref: 0644748adc598896ac47a81dbde7c55e/kit/uzd-2025-p2-t03/ref.txt
+  ref: ../../audio/medical/rutube/0644748adc598896ac47a81dbde7c55e/kit/uzd-2025-p2-t03/ref.txt
   domain: medical
   consent: public
   duration_s: 126.09
@@ -77,15 +73,14 @@ items:
   - ru
   - conference
   source_url: https://rutube.ru/video/0644748adc598896ac47a81dbde7c55e/
-  source_title: Научно-практическая конференция "Актуальные вопросы ультразвуковой
-    диагностики" 2 часть
+  source_title: Научно-практическая конференция "Актуальные вопросы ультразвуковой диагностики" 2 часть
   timecode: 00:54:19
   cut_start_s: 3258.93
   cut_end_s: 3385.02
   speaker_provisional: spk_03
 - id: uzd-2025-p2-t04
   file: 0644748adc598896ac47a81dbde7c55e/kit/uzd-2025-p2-t04/audio.wav
-  ref: 0644748adc598896ac47a81dbde7c55e/kit/uzd-2025-p2-t04/ref.txt
+  ref: ../../audio/medical/rutube/0644748adc598896ac47a81dbde7c55e/kit/uzd-2025-p2-t04/ref.txt
   domain: medical
   consent: public
   duration_s: 174.66
@@ -93,63 +88,14 @@ items:
   - ru
   - conference
   source_url: https://rutube.ru/video/0644748adc598896ac47a81dbde7c55e/
-  source_title: Научно-практическая конференция "Актуальные вопросы ультразвуковой
-    диагностики" 2 часть
+  source_title: Научно-практическая конференция "Актуальные вопросы ультразвуковой диагностики" 2 часть
   timecode: 01:11:31
   cut_start_s: 4290.76
   cut_end_s: 4465.42
   speaker_provisional: spk_04
-- id: uzd-2025-p2-t05
-  file: 0644748adc598896ac47a81dbde7c55e/kit/uzd-2025-p2-t05/audio.wav
-  ref: 0644748adc598896ac47a81dbde7c55e/kit/uzd-2025-p2-t05/ref.txt
-  domain: medical
-  consent: public
-  duration_s: 124.18
-  tags:
-  - ru
-  - conference
-  source_url: https://rutube.ru/video/0644748adc598896ac47a81dbde7c55e/
-  source_title: Научно-практическая конференция "Актуальные вопросы ультразвуковой
-    диагностики" 2 часть
-  timecode: 01:22:13
-  cut_start_s: 4933.18
-  cut_end_s: 5057.36
-  speaker_provisional: spk_05
-- id: uzd-2025-p2-t06
-  file: 0644748adc598896ac47a81dbde7c55e/kit/uzd-2025-p2-t06/audio.wav
-  ref: 0644748adc598896ac47a81dbde7c55e/kit/uzd-2025-p2-t06/ref.txt
-  domain: medical
-  consent: public
-  duration_s: 122.195
-  tags:
-  - ru
-  - conference
-  source_url: https://rutube.ru/video/0644748adc598896ac47a81dbde7c55e/
-  source_title: Научно-практическая конференция "Актуальные вопросы ультразвуковой
-    диагностики" 2 часть
-  timecode: 01:42:52
-  cut_start_s: 6172.08
-  cut_end_s: 6294.275
-  speaker_provisional: spk_06
-- id: uzd-2025-p2-t07
-  file: 0644748adc598896ac47a81dbde7c55e/kit/uzd-2025-p2-t07/audio.wav
-  ref: 0644748adc598896ac47a81dbde7c55e/kit/uzd-2025-p2-t07/ref.txt
-  domain: medical
-  consent: public
-  duration_s: 128.53
-  tags:
-  - ru
-  - conference
-  source_url: https://rutube.ru/video/0644748adc598896ac47a81dbde7c55e/
-  source_title: Научно-практическая конференция "Актуальные вопросы ультразвуковой
-    диагностики" 2 часть
-  timecode: 02:02:35
-  cut_start_s: 7355.51
-  cut_end_s: 7484.04
-  speaker_provisional: spk_07
 - id: uzd-2025-p1-t01
   file: a2df003fe1ae64a63fa733a0933fe895/kit/uzd-2025-p1-t01/audio.wav
-  ref: a2df003fe1ae64a63fa733a0933fe895/kit/uzd-2025-p1-t01/ref.txt
+  ref: ../../audio/medical/rutube/a2df003fe1ae64a63fa733a0933fe895/kit/uzd-2025-p1-t01/ref.txt
   domain: medical
   consent: public
   duration_s: 126.38
@@ -157,15 +103,15 @@ items:
   - ru
   - conference
   source_url: https://rutube.ru/video/a2df003fe1ae64a63fa733a0933fe895/
-  source_title: 29.04.25 Научно-практическая конференция "Актуальные вопросы ультразвуковой
-    диагностики". Часть 1.
+  source_title: 29.04.25 Научно-практическая конференция "Актуальные вопросы ультразвуковой диагностики".
+    Часть 1.
   timecode: 00:16:37
   cut_start_s: 997.63
   cut_end_s: 1124.01
   speaker_provisional: spk_01
 - id: uzd-2025-p1-t02
   file: a2df003fe1ae64a63fa733a0933fe895/kit/uzd-2025-p1-t02/audio.wav
-  ref: a2df003fe1ae64a63fa733a0933fe895/kit/uzd-2025-p1-t02/ref.txt
+  ref: ../../audio/medical/rutube/a2df003fe1ae64a63fa733a0933fe895/kit/uzd-2025-p1-t02/ref.txt
   domain: medical
   consent: public
   duration_s: 128.29
@@ -173,15 +119,15 @@ items:
   - ru
   - conference
   source_url: https://rutube.ru/video/a2df003fe1ae64a63fa733a0933fe895/
-  source_title: 29.04.25 Научно-практическая конференция "Актуальные вопросы ультразвуковой
-    диагностики". Часть 1.
+  source_title: 29.04.25 Научно-практическая конференция "Актуальные вопросы ультразвуковой диагностики".
+    Часть 1.
   timecode: 01:16:37
   cut_start_s: 4597.32
   cut_end_s: 4725.61
   speaker_provisional: spk_02
 - id: uzd-2025-p1-t03
   file: a2df003fe1ae64a63fa733a0933fe895/kit/uzd-2025-p1-t03/audio.wav
-  ref: a2df003fe1ae64a63fa733a0933fe895/kit/uzd-2025-p1-t03/ref.txt
+  ref: ../../audio/medical/rutube/a2df003fe1ae64a63fa733a0933fe895/kit/uzd-2025-p1-t03/ref.txt
   domain: medical
   consent: public
   duration_s: 130.91
@@ -189,15 +135,15 @@ items:
   - ru
   - conference
   source_url: https://rutube.ru/video/a2df003fe1ae64a63fa733a0933fe895/
-  source_title: 29.04.25 Научно-практическая конференция "Актуальные вопросы ультразвуковой
-    диагностики". Часть 1.
+  source_title: 29.04.25 Научно-практическая конференция "Актуальные вопросы ультразвуковой диагностики".
+    Часть 1.
   timecode: 01:39:55
   cut_start_s: 5995.6
   cut_end_s: 6126.51
   speaker_provisional: spk_03
 - id: uzd-2025-p1-t04
   file: a2df003fe1ae64a63fa733a0933fe895/kit/uzd-2025-p1-t04/audio.wav
-  ref: a2df003fe1ae64a63fa733a0933fe895/kit/uzd-2025-p1-t04/ref.txt
+  ref: ../../audio/medical/rutube/a2df003fe1ae64a63fa733a0933fe895/kit/uzd-2025-p1-t04/ref.txt
   domain: medical
   consent: public
   duration_s: 128.78
@@ -205,15 +151,15 @@ items:
   - ru
   - conference
   source_url: https://rutube.ru/video/a2df003fe1ae64a63fa733a0933fe895/
-  source_title: 29.04.25 Научно-практическая конференция "Актуальные вопросы ультразвуковой
-    диагностики". Часть 1.
+  source_title: 29.04.25 Научно-практическая конференция "Актуальные вопросы ультразвуковой диагностики".
+    Часть 1.
   timecode: 02:24:51
   cut_start_s: 8691.26
   cut_end_s: 8820.04
   speaker_provisional: spk_04
 - id: uzd-2025-p1-t05
   file: a2df003fe1ae64a63fa733a0933fe895/kit/uzd-2025-p1-t05/audio.wav
-  ref: a2df003fe1ae64a63fa733a0933fe895/kit/uzd-2025-p1-t05/ref.txt
+  ref: ../../audio/medical/rutube/a2df003fe1ae64a63fa733a0933fe895/kit/uzd-2025-p1-t05/ref.txt
   domain: medical
   consent: public
   duration_s: 124.42
@@ -221,15 +167,15 @@ items:
   - ru
   - conference
   source_url: https://rutube.ru/video/a2df003fe1ae64a63fa733a0933fe895/
-  source_title: 29.04.25 Научно-практическая конференция "Актуальные вопросы ультразвуковой
-    диагностики". Часть 1.
+  source_title: 29.04.25 Научно-практическая конференция "Актуальные вопросы ультразвуковой диагностики".
+    Часть 1.
   timecode: 02:44:57
   cut_start_s: 9897.49
   cut_end_s: 10021.91
   speaker_provisional: spk_05
 - id: uzd-2025-p1-t06
   file: a2df003fe1ae64a63fa733a0933fe895/kit/uzd-2025-p1-t06/audio.wav
-  ref: a2df003fe1ae64a63fa733a0933fe895/kit/uzd-2025-p1-t06/ref.txt
+  ref: ../../audio/medical/rutube/a2df003fe1ae64a63fa733a0933fe895/kit/uzd-2025-p1-t06/ref.txt
   domain: medical
   consent: public
   duration_s: 128.01
@@ -237,47 +183,15 @@ items:
   - ru
   - conference
   source_url: https://rutube.ru/video/a2df003fe1ae64a63fa733a0933fe895/
-  source_title: 29.04.25 Научно-практическая конференция "Актуальные вопросы ультразвуковой
-    диагностики". Часть 1.
+  source_title: 29.04.25 Научно-практическая конференция "Актуальные вопросы ультразвуковой диагностики".
+    Часть 1.
   timecode: 03:04:02
   cut_start_s: 11042.33
   cut_end_s: 11170.34
   speaker_provisional: spk_06
-- id: uzd-2025-p1-t07
-  file: a2df003fe1ae64a63fa733a0933fe895/kit/uzd-2025-p1-t07/audio.wav
-  ref: a2df003fe1ae64a63fa733a0933fe895/kit/uzd-2025-p1-t07/ref.txt
-  domain: medical
-  consent: public
-  duration_s: 123.82
-  tags:
-  - ru
-  - conference
-  source_url: https://rutube.ru/video/a2df003fe1ae64a63fa733a0933fe895/
-  source_title: 29.04.25 Научно-практическая конференция "Актуальные вопросы ультразвуковой
-    диагностики". Часть 1.
-  timecode: 03:27:27
-  cut_start_s: 12447.66
-  cut_end_s: 12571.48
-  speaker_provisional: spk_07
-- id: uzd-2025-p1-t08
-  file: a2df003fe1ae64a63fa733a0933fe895/kit/uzd-2025-p1-t08/audio.wav
-  ref: a2df003fe1ae64a63fa733a0933fe895/kit/uzd-2025-p1-t08/ref.txt
-  domain: medical
-  consent: public
-  duration_s: 121.83
-  tags:
-  - ru
-  - conference
-  source_url: https://rutube.ru/video/a2df003fe1ae64a63fa733a0933fe895/
-  source_title: 29.04.25 Научно-практическая конференция "Актуальные вопросы ультразвуковой
-    диагностики". Часть 1.
-  timecode: 03:49:58
-  cut_start_s: 13798.31
-  cut_end_s: 13920.14
-  speaker_provisional: spk_08
 - id: cardio-01
   file: c7cbfc83c02797572cb1b27860677e66/kit/cardio-01/audio.wav
-  ref: c7cbfc83c02797572cb1b27860677e66/kit/cardio-01/ref.txt
+  ref: ../../audio/medical/rutube/c7cbfc83c02797572cb1b27860677e66/kit/cardio-01/ref.txt
   domain: medical
   consent: public
   duration_s: 119.72
@@ -285,15 +199,14 @@ items:
   - ru
   - conference
   source_url: https://rutube.ru/video/c7cbfc83c02797572cb1b27860677e66/
-  source_title: Научно-практическая конференция "Кардиология -2025 Органы -мишени.
-    За что борются кардиологи?".
+  source_title: Научно-практическая конференция "Кардиология -2025 Органы -мишени. За что борются кардиологи?".
   timecode: 00:04:53
   cut_start_s: 293.35
   cut_end_s: 413.07
   speaker_provisional: spk_01
 - id: cardio-02
   file: c7cbfc83c02797572cb1b27860677e66/kit/cardio-02/audio.wav
-  ref: c7cbfc83c02797572cb1b27860677e66/kit/cardio-02/ref.txt
+  ref: ../../audio/medical/rutube/c7cbfc83c02797572cb1b27860677e66/kit/cardio-02/ref.txt
   domain: medical
   consent: public
   duration_s: 115.88
@@ -301,15 +214,14 @@ items:
   - ru
   - conference
   source_url: https://rutube.ru/video/c7cbfc83c02797572cb1b27860677e66/
-  source_title: Научно-практическая конференция "Кардиология -2025 Органы -мишени.
-    За что борются кардиологи?".
+  source_title: Научно-практическая конференция "Кардиология -2025 Органы -мишени. За что борются кардиологи?".
   timecode: 00:14:57
   cut_start_s: 896.97
   cut_end_s: 1012.85
   speaker_provisional: spk_02
 - id: cardio-03
   file: c7cbfc83c02797572cb1b27860677e66/kit/cardio-03/audio.wav
-  ref: c7cbfc83c02797572cb1b27860677e66/kit/cardio-03/ref.txt
+  ref: ../../audio/medical/rutube/c7cbfc83c02797572cb1b27860677e66/kit/cardio-03/ref.txt
   domain: medical
   consent: public
   duration_s: 112.65
@@ -317,15 +229,14 @@ items:
   - ru
   - conference
   source_url: https://rutube.ru/video/c7cbfc83c02797572cb1b27860677e66/
-  source_title: Научно-практическая конференция "Кардиология -2025 Органы -мишени.
-    За что борются кардиологи?".
+  source_title: Научно-практическая конференция "Кардиология -2025 Органы -мишени. За что борются кардиологи?".
   timecode: 00:28:19
   cut_start_s: 1699.3
   cut_end_s: 1811.95
   speaker_provisional: spk_03
 - id: cardio-04
   file: c7cbfc83c02797572cb1b27860677e66/kit/cardio-04/audio.wav
-  ref: c7cbfc83c02797572cb1b27860677e66/kit/cardio-04/ref.txt
+  ref: ../../audio/medical/rutube/c7cbfc83c02797572cb1b27860677e66/kit/cardio-04/ref.txt
   domain: medical
   consent: public
   duration_s: 111.99
@@ -333,31 +244,14 @@ items:
   - ru
   - conference
   source_url: https://rutube.ru/video/c7cbfc83c02797572cb1b27860677e66/
-  source_title: Научно-практическая конференция "Кардиология -2025 Органы -мишени.
-    За что борются кардиологи?".
+  source_title: Научно-практическая конференция "Кардиология -2025 Органы -мишени. За что борются кардиологи?".
   timecode: 00:39:58
   cut_start_s: 2398.06
   cut_end_s: 2510.05
   speaker_provisional: spk_04
-- id: cardio-05
-  file: c7cbfc83c02797572cb1b27860677e66/kit/cardio-05/audio.wav
-  ref: c7cbfc83c02797572cb1b27860677e66/kit/cardio-05/ref.txt
-  domain: medical
-  consent: public
-  duration_s: 113.5
-  tags:
-  - ru
-  - conference
-  source_url: https://rutube.ru/video/c7cbfc83c02797572cb1b27860677e66/
-  source_title: Научно-практическая конференция "Кардиология -2025 Органы -мишени.
-    За что борются кардиологи?".
-  timecode: 00:51:37
-  cut_start_s: 3096.97
-  cut_end_s: 3210.47
-  speaker_provisional: spk_05
 - id: cardio-06
   file: c7cbfc83c02797572cb1b27860677e66/kit/cardio-06/audio.wav
-  ref: c7cbfc83c02797572cb1b27860677e66/kit/cardio-06/ref.txt
+  ref: ../../audio/medical/rutube/c7cbfc83c02797572cb1b27860677e66/kit/cardio-06/ref.txt
   domain: medical
   consent: public
   duration_s: 114.21
@@ -365,15 +259,14 @@ items:
   - ru
   - conference
   source_url: https://rutube.ru/video/c7cbfc83c02797572cb1b27860677e66/
-  source_title: Научно-практическая конференция "Кардиология -2025 Органы -мишени.
-    За что борются кардиологи?".
+  source_title: Научно-практическая конференция "Кардиология -2025 Органы -мишени. За что борются кардиологи?".
   timecode: 00:59:58
   cut_start_s: 3598.76
   cut_end_s: 3712.97
   speaker_provisional: spk_06
 - id: onco-s1-01
   file: e4a9d92887106a8aa0235c2e0b75cef1/kit/onco-s1-01/audio.wav
-  ref: e4a9d92887106a8aa0235c2e0b75cef1/kit/onco-s1-01/ref.txt
+  ref: ../../audio/medical/rutube/e4a9d92887106a8aa0235c2e0b75cef1/kit/onco-s1-01/ref.txt
   domain: medical
   consent: public
   duration_s: 110.33
@@ -381,15 +274,14 @@ items:
   - ru
   - conference
   source_url: https://rutube.ru/video/e4a9d92887106a8aa0235c2e0b75cef1/
-  source_title: 1 сессия II Московской онкологической конференции "Столица инновационной
-    онкологии - 2024"
+  source_title: 1 сессия II Московской онкологической конференции "Столица инновационной онкологии - 2024"
   timecode: 00:01:39
   cut_start_s: 99.86
   cut_end_s: 210.19
   speaker_provisional: spk_1
 - id: onco-s1-02
   file: e4a9d92887106a8aa0235c2e0b75cef1/kit/onco-s1-02/audio.wav
-  ref: e4a9d92887106a8aa0235c2e0b75cef1/kit/onco-s1-02/ref.txt
+  ref: ../../audio/medical/rutube/e4a9d92887106a8aa0235c2e0b75cef1/kit/onco-s1-02/ref.txt
   domain: medical
   consent: public
   duration_s: 114.19
@@ -397,15 +289,14 @@ items:
   - ru
   - conference
   source_url: https://rutube.ru/video/e4a9d92887106a8aa0235c2e0b75cef1/
-  source_title: 1 сессия II Московской онкологической конференции "Столица инновационной
-    онкологии - 2024"
+  source_title: 1 сессия II Московской онкологической конференции "Столица инновационной онкологии - 2024"
   timecode: 00:26:37
   cut_start_s: 1597.11
   cut_end_s: 1711.3
   speaker_provisional: spk_2
 - id: onco-s1-03
   file: e4a9d92887106a8aa0235c2e0b75cef1/kit/onco-s1-03/audio.wav
-  ref: e4a9d92887106a8aa0235c2e0b75cef1/kit/onco-s1-03/ref.txt
+  ref: ../../audio/medical/rutube/e4a9d92887106a8aa0235c2e0b75cef1/kit/onco-s1-03/ref.txt
   domain: medical
   consent: public
   duration_s: 111.98
@@ -413,15 +304,14 @@ items:
   - ru
   - conference
   source_url: https://rutube.ru/video/e4a9d92887106a8aa0235c2e0b75cef1/
-  source_title: 1 сессия II Московской онкологической конференции "Столица инновационной
-    онкологии - 2024"
+  source_title: 1 сессия II Московской онкологической конференции "Столица инновационной онкологии - 2024"
   timecode: 00:36:39
   cut_start_s: 2199.82
   cut_end_s: 2311.8
   speaker_provisional: spk_3
 - id: onco-s1-04
   file: e4a9d92887106a8aa0235c2e0b75cef1/kit/onco-s1-04/audio.wav
-  ref: e4a9d92887106a8aa0235c2e0b75cef1/kit/onco-s1-04/ref.txt
+  ref: ../../audio/medical/rutube/e4a9d92887106a8aa0235c2e0b75cef1/kit/onco-s1-04/ref.txt
   domain: medical
   consent: public
   duration_s: 113.9
@@ -429,15 +319,14 @@ items:
   - ru
   - conference
   source_url: https://rutube.ru/video/e4a9d92887106a8aa0235c2e0b75cef1/
-  source_title: 1 сессия II Московской онкологической конференции "Столица инновационной
-    онкологии - 2024"
+  source_title: 1 сессия II Московской онкологической конференции "Столица инновационной онкологии - 2024"
   timecode: 00:48:19
   cut_start_s: 2899.65
   cut_end_s: 3013.55
   speaker_provisional: spk_4
 - id: onco-s1-05
   file: e4a9d92887106a8aa0235c2e0b75cef1/kit/onco-s1-05/audio.wav
-  ref: e4a9d92887106a8aa0235c2e0b75cef1/kit/onco-s1-05/ref.txt
+  ref: ../../audio/medical/rutube/e4a9d92887106a8aa0235c2e0b75cef1/kit/onco-s1-05/ref.txt
   domain: medical
   consent: public
   duration_s: 114.78
@@ -445,15 +334,14 @@ items:
   - ru
   - conference
   source_url: https://rutube.ru/video/e4a9d92887106a8aa0235c2e0b75cef1/
-  source_title: 1 сессия II Московской онкологической конференции "Столица инновационной
-    онкологии - 2024"
+  source_title: 1 сессия II Московской онкологической конференции "Столица инновационной онкологии - 2024"
   timecode: 00:59:56
   cut_start_s: 3596.21
   cut_end_s: 3710.99
   speaker_provisional: spk_5
 - id: onco-s1-06
   file: e4a9d92887106a8aa0235c2e0b75cef1/kit/onco-s1-06/audio.wav
-  ref: e4a9d92887106a8aa0235c2e0b75cef1/kit/onco-s1-06/ref.txt
+  ref: ../../audio/medical/rutube/e4a9d92887106a8aa0235c2e0b75cef1/kit/onco-s1-06/ref.txt
   domain: medical
   consent: public
   duration_s: 118.59
@@ -461,31 +349,14 @@ items:
   - ru
   - conference
   source_url: https://rutube.ru/video/e4a9d92887106a8aa0235c2e0b75cef1/
-  source_title: 1 сессия II Московской онкологической конференции "Столица инновационной
-    онкологии - 2024"
+  source_title: 1 сессия II Московской онкологической конференции "Столица инновационной онкологии - 2024"
   timecode: 01:13:16
   cut_start_s: 4396.37
   cut_end_s: 4514.96
   speaker_provisional: spk_6
-- id: onco-s1-07
-  file: e4a9d92887106a8aa0235c2e0b75cef1/kit/onco-s1-07/audio.wav
-  ref: e4a9d92887106a8aa0235c2e0b75cef1/kit/onco-s1-07/ref.txt
-  domain: medical
-  consent: public
-  duration_s: 115.48
-  tags:
-  - ru
-  - conference
-  source_url: https://rutube.ru/video/e4a9d92887106a8aa0235c2e0b75cef1/
-  source_title: 1 сессия II Московской онкологической конференции "Столица инновационной
-    онкологии - 2024"
-  timecode: 01:26:37
-  cut_start_s: 5197.47
-  cut_end_s: 5312.95
-  speaker_provisional: spk_7
 - id: pediatriya-01
   file: f1fbb187fca4ad09ff493701d5f21119/kit/pediatriya-01/audio.wav
-  ref: f1fbb187fca4ad09ff493701d5f21119/kit/pediatriya-01/ref.txt
+  ref: ../../audio/medical/rutube/f1fbb187fca4ad09ff493701d5f21119/kit/pediatriya-01/ref.txt
   domain: medical
   consent: public
   duration_s: 107.65
@@ -500,7 +371,7 @@ items:
   speaker_provisional: spk_01
 - id: pediatriya-02
   file: f1fbb187fca4ad09ff493701d5f21119/kit/pediatriya-02/audio.wav
-  ref: f1fbb187fca4ad09ff493701d5f21119/kit/pediatriya-02/ref.txt
+  ref: ../../audio/medical/rutube/f1fbb187fca4ad09ff493701d5f21119/kit/pediatriya-02/ref.txt
   domain: medical
   consent: public
   duration_s: 114.61
@@ -515,7 +386,7 @@ items:
   speaker_provisional: spk_02
 - id: pediatriya-03
   file: f1fbb187fca4ad09ff493701d5f21119/kit/pediatriya-03/audio.wav
-  ref: f1fbb187fca4ad09ff493701d5f21119/kit/pediatriya-03/ref.txt
+  ref: ../../audio/medical/rutube/f1fbb187fca4ad09ff493701d5f21119/kit/pediatriya-03/ref.txt
   domain: medical
   consent: public
   duration_s: 100.55
@@ -530,7 +401,7 @@ items:
   speaker_provisional: spk_03
 - id: pediatriya-04
   file: f1fbb187fca4ad09ff493701d5f21119/kit/pediatriya-04/audio.wav
-  ref: f1fbb187fca4ad09ff493701d5f21119/kit/pediatriya-04/ref.txt
+  ref: ../../audio/medical/rutube/f1fbb187fca4ad09ff493701d5f21119/kit/pediatriya-04/ref.txt
   domain: medical
   consent: public
   duration_s: 100.68
@@ -545,7 +416,7 @@ items:
   speaker_provisional: spk_04
 - id: pediatriya-05
   file: f1fbb187fca4ad09ff493701d5f21119/kit/pediatriya-05/audio.wav
-  ref: f1fbb187fca4ad09ff493701d5f21119/kit/pediatriya-05/ref.txt
+  ref: ../../audio/medical/rutube/f1fbb187fca4ad09ff493701d5f21119/kit/pediatriya-05/ref.txt
   domain: medical
   consent: public
   duration_s: 104.37
@@ -560,7 +431,7 @@ items:
   speaker_provisional: spk_05
 - id: pediatriya-06
   file: f1fbb187fca4ad09ff493701d5f21119/kit/pediatriya-06/audio.wav
-  ref: f1fbb187fca4ad09ff493701d5f21119/kit/pediatriya-06/ref.txt
+  ref: ../../audio/medical/rutube/f1fbb187fca4ad09ff493701d5f21119/kit/pediatriya-06/ref.txt
   domain: medical
   consent: public
   duration_s: 107.83
@@ -573,33 +444,3 @@ items:
   cut_start_s: 10497.12
   cut_end_s: 10604.95
   speaker_provisional: spk_06
-- id: pediatriya-07
-  file: f1fbb187fca4ad09ff493701d5f21119/kit/pediatriya-07/audio.wav
-  ref: f1fbb187fca4ad09ff493701d5f21119/kit/pediatriya-07/ref.txt
-  domain: medical
-  consent: public
-  duration_s: 102.84
-  tags:
-  - ru
-  - conference
-  source_url: https://rutube.ru/video/f1fbb187fca4ad09ff493701d5f21119/
-  source_title: Научно-практическая конференция «Педиатрия будущего»
-  timecode: 03:20:00
-  cut_start_s: 12000.04
-  cut_end_s: 12102.88
-  speaker_provisional: spk_07
-- id: pediatriya-08
-  file: f1fbb187fca4ad09ff493701d5f21119/kit/pediatriya-08/audio.wav
-  ref: f1fbb187fca4ad09ff493701d5f21119/kit/pediatriya-08/ref.txt
-  domain: medical
-  consent: public
-  duration_s: 112.91
-  tags:
-  - ru
-  - conference
-  source_url: https://rutube.ru/video/f1fbb187fca4ad09ff493701d5f21119/
-  source_title: Научно-практическая конференция «Педиатрия будущего»
-  timecode: 03:44:50
-  cut_start_s: 13490.57
-  cut_end_s: 13603.48
-  speaker_provisional: spk_08

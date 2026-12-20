@@ -132,18 +132,56 @@ class YandexSpeechKitAdapter(_ApiAdapter):
 
     def transcribe(self, item: AudioItem, model: ModelConfig) -> TranscriptionResult:
         key = self._key(model)
-        pcm = self._pcm16k(item.path)
+        chunk_seconds = float(model.options.get("chunk_seconds", 0) or 0)
+        raw = _pcm16k_bytes(item.path)
+        if chunk_seconds > 0:
+            step = int(chunk_seconds * 16000) * 2
+            chunks = [raw[i:i + step] for i in range(0, len(raw), step)]
+        else:
+            chunks = [raw]
         t0 = time.perf_counter()
-        with open(pcm, "rb") as fh:
+        texts: list[str] = []
+        for chunk in chunks:
             resp = requests.post(
                 model.endpoint or "https://stt.api.cloud.yandex.net/speech/v1/stt:recognize",
                 params={"lang": "ru-RU", "topic": "general", "format": "lpcm", "sampleRateHertz": "16000"},
                 headers={"Authorization": f"Api-Key {key}"},
-                data=fh,
+                data=chunk,
                 timeout=float(model.options.get("timeout_s", 600)),
             )
-        resp.raise_for_status()
-        return self._result(item, model, resp.json().get("result", ""), t0)
+            resp.raise_for_status()
+            texts.append(resp.json().get("result", ""))
+        return self._result(item, model, " ".join(t for t in texts if t), t0)
+
+
+def _pcm16k_bytes(path: str) -> bytes:
+    proc = subprocess.run(
+        ["ffmpeg", "-y", "-loglevel", "error", "-i", path,
+         "-ar", "16000", "-ac", "1", "-f", "s16le", "-"],
+        capture_output=True, check=True,
+    )
+    return proc.stdout
+
+
+def _wav_chunks(path: str, chunk_seconds: float) -> tuple[list[Path], tempfile.TemporaryDirectory]:
+    import wave
+
+    tmp = tempfile.TemporaryDirectory(prefix="stt-bench-chunks-")
+    raw = _pcm16k_bytes(path)
+    step = int(chunk_seconds * 16000) * 2
+    chunks: list[Path] = []
+    for idx, start in enumerate(range(0, len(raw), step)):
+        data = raw[start:start + step]
+        if not data:
+            continue
+        out = Path(tmp.name) / f"chunk-{idx:03d}.wav"
+        with wave.open(str(out), "wb") as wf:
+            wf.setnchannels(1)
+            wf.setsampwidth(2)
+            wf.setframerate(16000)
+            wf.writeframes(data)
+        chunks.append(out)
+    return chunks, tmp
 
 
 class OpenRouterAdapter(_ApiAdapter):
@@ -153,29 +191,50 @@ class OpenRouterAdapter(_ApiAdapter):
 
     def transcribe(self, item: AudioItem, model: ModelConfig) -> TranscriptionResult:
         key = self._key(model)
-        audio = base64.b64encode(Path(item.path).read_bytes()).decode("ascii")
-        payload: dict = {
-            "model": model.model,
-            "input_audio": {"data": audio, "format": Path(item.path).suffix.lstrip(".").lower() or "wav"},
-        }
-        if model.language:
-            payload["language"] = model.language.split("-")[0]
-        payload.update(model.options.get("body", {}))
+        chunk_seconds = float(model.options.get("chunk_seconds", 0) or 0)
         t0 = time.perf_counter()
-        resp = requests.post(
-            model.endpoint or "https://openrouter.ai/api/v1/audio/transcriptions",
-            headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
-            json=payload,
-            timeout=float(model.options.get("timeout_s", 600)),
-        )
-        resp.raise_for_status()
-        data = resp.json()
-        usage = data.get("usage") or {}
+        texts: list[str] = []
+        costs: list[float] = []
+        seconds: list[float] = []
+        last_generation_id = None
+        tmp = None
+        try:
+            if chunk_seconds > 0:
+                chunk_paths, tmp = _wav_chunks(item.path, chunk_seconds)
+            else:
+                chunk_paths = [Path(item.path)]
+            for chunk_path in chunk_paths:
+                audio = base64.b64encode(chunk_path.read_bytes()).decode("ascii")
+                payload: dict = {
+                    "model": model.model,
+                    "input_audio": {"data": audio, "format": "wav"},
+                }
+                if model.language:
+                    payload["language"] = model.language.split("-")[0]
+                payload.update(model.options.get("body", {}))
+                resp = requests.post(
+                    model.endpoint or "https://openrouter.ai/api/v1/audio/transcriptions",
+                    headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+                    json=payload,
+                    timeout=float(model.options.get("timeout_s", 600)),
+                )
+                resp.raise_for_status()
+                data = resp.json()
+                texts.append(data.get("text", ""))
+                usage = data.get("usage") or {}
+                if usage.get("cost") is not None:
+                    costs.append(float(usage["cost"]))
+                if usage.get("seconds") is not None:
+                    seconds.append(float(usage["seconds"]))
+                last_generation_id = resp.headers.get("X-Generation-Id") or last_generation_id
+        finally:
+            if tmp is not None:
+                tmp.cleanup()
         return self._result(
-            item, model, data.get("text", ""), t0,
-            api_cost_usd=usage.get("cost"),
-            api_seconds=usage.get("seconds"),
-            generation_id=resp.headers.get("X-Generation-Id"),
+            item, model, " ".join(t for t in texts if t), t0,
+            api_cost_usd=sum(costs) if costs else None,
+            api_seconds=sum(seconds) if seconds else None,
+            generation_id=last_generation_id,
         )
 
 
