@@ -111,6 +111,10 @@ items:
 
 Коротко: на 29 отрезках (58,24 мин) из 5 врачебных конференций лучший баланс качества и скорости на CPU показала **GigaAM v4 RNN-T** (WER 8,2 %, RTF 0,121, 3,0 ГБ RAM), лучшее качество — **GigaAM Multilingual v2 RNN-T** (WER 7,25 %, batch), лучший облачный API на 10 отрезках — **Microsoft MAI-Transcribe-2.5** (WER 8,6 %, ~$0,10/час).
 
+### Источники и этика
+
+Материал собран из пяти публичных записей врачебных конференций (RuTube): [УЗ-диагностика 2025, ч. 1](https://rutube.ru/video/a2df003fe1ae64a63fa733a0933fe895/), [ч. 2](https://rutube.ru/video/0644748adc598896ac47a81dbde7c55e/), [Кардиология-2025](https://rutube.ru/video/c7cbfc83c02797572cb1b27860677e66/), [Онкология-2024, 1-я сессия](https://rutube.ru/video/e4a9d92887106a8aa0235c2e0b75cef1/), [Педиатрия будущего](https://rutube.ru/video/f1fbb187fca4ad09ff493701d5f21119/). Аудио и полные расшифровки не публикуются и остаются локальными; имена дикторов обезличены. Удаление по запросу — [info@lissa-health.com](mailto:info@lissa-health.com). Подробнее — в [reports/README.md](reports/README.md#источники-и-этика).
+
 ## Результаты
 
 `results/run.jsonl` — одна строка на модель × аудио: текст, референс, метрики,
