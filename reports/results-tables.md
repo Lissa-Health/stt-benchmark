@@ -5,7 +5,7 @@
 
 - Золотой набор: 29 принятых отрезков (30 размечено, `cardio-05` reject; 8 отрезков не размечались). Разметка/IAA/адъюдикация — [reports/annotation-iaa.md](annotation-iaa.md).
 - Self-hosted модели: все 29 отрезков, 58.25 мин аудио, VM `stt-bench` (`Standard_D4as_v5`, 4 vCPU, 16 GB), `stt-service` перезапускался перед каждой моделью (RAM/cold load per-model).
-- Платные API (по указанию владельца): **10 отрезков** (исходные 3: `uzd-2025-p2-d01`, `cardio-01`, `onco-s1-01` + 7 дополнительных: `uzd-2025-p2-d02`, `uzd-2025-p1-t01`, `cardio-02`, `onco-s1-02`, `pediatriya-01`, `pediatriya-02`, `pediatriya-03`; всего 19.69 мин). Исключение по указанию владельца — `openrouter_chirp3` остался на 3 отрезках (6.13 мин). С 29-сегментными self-hosted моделями напрямую не сравнивать (разные выборки).
+- Платные API (по указанию владельца): **10 отрезков** (исходные 3: `uzd-2025-p2-d01`, `cardio-01`, `onco-s1-01` + 7 дополнительных: `uzd-2025-p2-d02`, `uzd-2025-p1-t01`, `cardio-02`, `onco-s1-02`, `pediatriya-01`, `pediatriya-02`, `pediatriya-03`; всего 19.69 мин). `openrouter_chirp3` 21 декабря доделан с 3 до 10 отрезков (6.13 → 19.69 мин). С 29-сегментными self-hosted моделями напрямую не сравнивать (разные выборки).
 - Метрики: WER/CER, term recall (глоссарий `config/medical_terms.yaml`), critical recall/precision, negation missing/extra; latency p50, RTF; peak RAM = VmHWM процесса на модель; CPU avg = процессорное время всех потоков / wall-clock (100 % = 1 ядро, максимум ~400 % на 4 vCPU); cold load; cost.
 - Ключи API использовались только через временное окружение, удалены; в конфиги/результаты не записаны.
 - Новые модели добавлены после основного прогона: GigaAM v4 (RNN-T/CTC, MIT), Deepgram Nova-3 Medical Multilingual, Cohere Transcribe 2 (не поддерживает русский), вариант Deepgram без diarize/punctuate/smart_format (2026-12-20); Yandex SpeechKit v3 `deferred-general` (2026-12-21).
@@ -25,7 +25,7 @@
 | gigaam_v4_rnnt | 29 | 0.082 | 0.033 | 0.981 | 0.847 | 1.000 | 0.103 | 0.034 | 0.121 | 13.11 | 3006 | 196.3 | 5.4 | 0.0000 |
 | microsoft_mai_transcribe_2_5 | 10 | 0.086 | 0.031 | 1.000 | 0.750 | 0.808 | 0.300 | 0.200 | 0.035 | 3.86 | — | — | — | 0.0329 |
 | openai_gpt4o_transcribe | 10 | 0.108 | 0.043 | 1.000 | 1.000 | 1.052 | 0.200 | 0.100 | 0.053 | 6.26 | — | — | — | 0.1181 |
-| openrouter_chirp3 | 3 | 0.110 | 0.032 | 1.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.263 | 32.06 | — | — | — | 0.0984 |
+| openrouter_chirp3 | 10 | 0.129 | 0.060 | 1.000 | 0.500 | 0.558 | 0.600 | 0.500 | 0.265 | 30.92 | — | — | — | 0.3163 |
 | openrouter_gpt4o_transcribe | 10 | 0.106 | 0.051 | 1.000 | 0.750 | 0.802 | 0.300 | 0.000 | 0.069 | 8.63 | — | — | — | 0.0688 |
 | openrouter_scribe_v2 | 10 | 0.127 | 0.091 | 1.000 | 0.125 | 0.062 | 0.300 | 0.100 | 0.052 | 5.71 | — | — | — | 0.0722 |
 | parakeet_v3 | 29 | 0.203 | 0.099 | 0.853 | 0.613 | 0.684 | 0.552 | 0.379 | 0.128 | 14.56 | 3592 | 379.1 | 6.0 | 0.0000 |
@@ -38,7 +38,7 @@
 | yandex_speechkit_v3 | 10 | 0.107 | 0.041 | 0.963 | 0.625 | 0.469 | 0.000 | 0.100 | 0.070 | 8.16 | — | — | — | 0.0492 |
 
 
-Примечание: API-модели прогнаны на 10 отрезках (3 исходных + 7 дополнительных, 19.69 мин), кроме `openrouter_chirp3` (остался n=3 по указанию владельца; 6.13 мин). Стоимость указана за фактическую выборку (10 отрезков); за час: Deepgram $0.46, OpenAI $0.36, Scribe $0.22, OpenRouter GPT-4o $0.21, Yandex $0.15, Chirp-3 $0.96, Azure $1.00, Deepgram Medical ~$0.55, MAI-Transcribe-2.5 ~$0.10. На 10 отрезках `deepgram_nova3_plain` оказался хуже базового `deepgram_nova3` (0.113 vs 0.096), а `critical recall = 0` у plain связан с форматом чисел/единиц без пунктуации.
+Примечание: API-модели прогнаны на 10 отрезках (3 исходных + 7 дополнительных, 19.69 мин). Стоимость указана за фактическую выборку (10 отрезков); за час: Deepgram $0.46, OpenAI $0.36, Scribe $0.22, OpenRouter GPT-4o $0.21, Yandex $0.15, Chirp-3 $0.96, Azure $1.00, Deepgram Medical ~$0.55, MAI-Transcribe-2.5 ~$0.10. На 10 отрезках `deepgram_nova3_plain` оказался хуже базового `deepgram_nova3` (0.113 vs 0.096), а `critical recall = 0` у plain связан с форматом чисел/единиц без пунктуации.
 
 ## Новые модели и варианты параметров (2026-12-20)
 
@@ -74,7 +74,7 @@
 - `parakeet_v3`: WER 0.203, CER 0.099, critical recall 0.613, RTF 0.128, peak RAM 3592 MB — уступает GigaAM.
 - `t_one`: WER 0.245, CER 0.123, critical recall 0, RTF 0.081, peak RAM 5367 MB — не рекомендован.
 - `vosk_small`: WER 0.381, RTF 0.063, peak RAM 463 MB, critical recall 0 — только ультра-лёгкий baseline.
-- API (n=10): MAI-Transcribe-2.5 0.086 (лучший), Deepgram base 0.096, OpenRouter GPT-4o 0.106, OpenAI GPT-4o 0.108, Deepgram plain 0.113, Yandex 0.113, Azure 0.116, Scribe v2 0.127, Deepgram Medical 0.137; `openrouter_chirp3` (n=3) 0.110. Deepgram/Azure/MAI — облачные кандидаты при допустимости 152-ФЗ/PHI; для self-hosted primary не выбираются.
+- API (n=10): MAI-Transcribe-2.5 0.086 (лучший), Deepgram base 0.096, OpenRouter GPT-4o 0.106, OpenAI GPT-4o 0.108, Deepgram plain 0.113, Yandex 0.113, Azure 0.116, Scribe v2 0.127, Deepgram Medical 0.137; `openrouter_chirp3` 0.129. Deepgram/Azure/MAI — облачные кандидаты при допустимости 152-ФЗ/PHI; для self-hosted primary не выбираются.
 
 ## Эксперименты по улучшению (одно изменение на прогон)
 
