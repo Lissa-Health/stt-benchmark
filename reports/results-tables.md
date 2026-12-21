@@ -8,7 +8,7 @@
 - Платные API (по указанию владельца): **10 отрезков** (исходные 3: `uzd-2025-p2-d01`, `cardio-01`, `onco-s1-01` + 7 дополнительных: `uzd-2025-p2-d02`, `uzd-2025-p1-t01`, `cardio-02`, `onco-s1-02`, `pediatriya-01`, `pediatriya-02`, `pediatriya-03`; всего 19.69 мин). Исключение по указанию владельца — `openrouter_chirp3` остался на 3 отрезках (6.13 мин). С 29-сегментными self-hosted моделями напрямую не сравнивать (разные выборки).
 - Метрики: WER/CER, term recall (глоссарий `config/medical_terms.yaml`), critical recall/precision, negation missing/extra; latency p50, RTF; peak RAM = VmHWM процесса на модель; CPU avg = процессорное время всех потоков / wall-clock (100 % = 1 ядро, максимум ~400 % на 4 vCPU); cold load; cost.
 - Ключи API использовались только через временное окружение, удалены; в конфиги/результаты не записаны.
-- Новые модели добавлены после основного прогона (2026-12-20): GigaAM v4 (RNN-T/CTC, MIT), Deepgram Nova-3 Medical Multilingual, Cohere Transcribe 2 (не поддерживает русский); также проверен вариант Deepgram без diarize/punctuate/smart_format.
+- Новые модели добавлены после основного прогона: GigaAM v4 (RNN-T/CTC, MIT), Deepgram Nova-3 Medical Multilingual, Cohere Transcribe 2 (не поддерживает русский), вариант Deepgram без diarize/punctuate/smart_format (2026-12-20); Yandex SpeechKit v3 `deferred-general` (2026-12-21).
 
 ## Сводная таблица
 
@@ -35,6 +35,7 @@
 | whisper_podlodka | 29 | 0.127 | 0.066 | 0.981 | 0.608 | 0.686 | 0.414 | 0.207 | 0.503 | 61.35 | 1716 | 364.1 | 0.8 | 0.0000 |
 | whisper_turbo | 29 | 0.148 | 0.093 | 0.942 | 0.861 | 0.889 | 0.276 | 0.172 | 0.637 | 74.27 | 2084 | 368.0 | 3.2 | 0.0000 |
 | yandex_speechkit | 10 | 0.113 | 0.045 | 0.963 | 0.625 | 0.469 | 0.100 | 0.100 | 0.085 | 9.62 | — | — | — | 0.0492 |
+| yandex_speechkit_v3 | 10 | 0.107 | 0.041 | 0.963 | 0.625 | 0.469 | 0.000 | 0.100 | 0.070 | 8.16 | — | — | — | 0.0492 |
 
 
 Примечание: API-модели прогнаны на 10 отрезках (3 исходных + 7 дополнительных, 19.69 мин), кроме `openrouter_chirp3` (остался n=3 по указанию владельца; 6.13 мин). Стоимость указана за фактическую выборку (10 отрезков); за час: Deepgram $0.46, OpenAI $0.36, Scribe $0.22, OpenRouter GPT-4o $0.21, Yandex $0.15, Chirp-3 $0.96, Azure $1.00, Deepgram Medical ~$0.55, MAI-Transcribe-2.5 ~$0.10. На 10 отрезках `deepgram_nova3_plain` оказался хуже базового `deepgram_nova3` (0.113 vs 0.096), а `critical recall = 0` у plain связан с форматом чисел/единиц без пунктуации.
@@ -46,6 +47,13 @@
 - **`deepgram_nova3_medical`** (10): WER 0.137, CER 0.077, term recall 1.000, critical recall 0.406, RTF 0.022, p50 2.63 с; на 3 исходных отрезках было WER 0.174 (усечение на `onco-s1-01`), на 7 новых — 0.121; обычный `deepgram_nova3` на тех же 10 — WER 0.096.
 - **`deepgram_nova3` без diarization/punctuation/smart_format** (`deepgram_nova3_plain`, 10): WER **0.113** против 0.096 у базового `deepgram_nova3`, CER 0.074 против 0.042, critical recall 0.000 против 0.506; на 3 исходных отрезках было 0.041 против 0.053. На расширенной выборке plain хуже — улучшение на 3 отрезках оказалось особенностью выборки; оставлять дефолтный режим (diarize/punctuate/smart_format).
 - **`cohere_transcribe_v2`** (`cohere/transcribe-2` через OpenRouter): **не поддерживает русский** — `400 Unsupported language: 'ru'` (14 языков без русского); проба без `language` (auto) вернула транслитерированную бессмыслицу. В сравнение WER не включена.
+
+## Yandex SpeechKit v3 (2026-12-21)
+
+- **`yandex_speechkit_v3`** (10 отрезков, gRPC v3 `AsyncRecognizer.RecognizeFile`, модель `deferred-general`, API-ключ сервисного аккаунта `stt-benchmark` с ролью `ai.speechkit-stt.user`): WER **0.107**, CER 0.041, term recall 0.963, critical recall 0.625, critical precision 0.469, negation missing 0.000, negation extra 0.100, RTF 0.070, p50 8.16 с, стоимость $0.0492 (~$0.15/час).
+- Для сравнения `yandex_speechkit` (v1, sync recognize) на тех же 10 отрезках: WER 0.113, CER 0.045, term recall 0.963, critical recall 0.625, RTF 0.085, p50 9.62 с. v3 немного точнее и быстрее при той же цене.
+- Стриминг `Recognizer.RecognizeStreaming`: теги `general` и `general:rc` вернули одинаковый текст (сейчас это одна и та же модель).
+- Учитывали `final_refinement.normalized_text`: при включённой нормализации v3 отдаёт числа в числовом виде только в этом событии; если брать сырые `final`, WER и critical recall занижаются (числа приходят словами).
 
 ## Дополнение: GigaAM Multilingual v2, whisper coriollon, MAI-Transcribe-2.5
 
