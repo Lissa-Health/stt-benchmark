@@ -1,14 +1,15 @@
-# STT benchmark: итоги прогонов и экспериментов (2026-12-20)
+# STT-бенчмарк: сводные результаты прогонов и экспериментов (2026-12-20)
 
-**Report time:** 2026-12-20 23:55 UTC+3
-## Условия
+**Время отчёта:** 2026-12-20 23:55 UTC+3
 
-- Золотой набор: 29 принятых отрезков (30 размечено, `cardio-05` reject; 8 отрезков не размечались). Разметка/IAA/адъюдикация — [reports/annotation-iaa.md](annotation-iaa.md).
-- Self-hosted модели: все 29 отрезков, 58.25 мин аудио, VM `stt-bench` (`Standard_D4as_v5`, 4 vCPU, 16 GB), `stt-service` перезапускался перед каждой моделью (RAM/cold load per-model).
-- Платные API (по указанию владельца): **10 отрезков** (исходные 3: `uzd-2025-p2-d01`, `cardio-01`, `onco-s1-01` + 7 дополнительных: `uzd-2025-p2-d02`, `uzd-2025-p1-t01`, `cardio-02`, `onco-s1-02`, `pediatriya-01`, `pediatriya-02`, `pediatriya-03`; всего 19.69 мин). `openrouter_chirp3` 21 декабря доделан с 3 до 10 отрезков (6.13 → 19.69 мин). С 29-сегментными self-hosted моделями напрямую не сравнивать (разные выборки).
-- Метрики: WER/CER, term recall (глоссарий `config/medical_terms.yaml`), critical recall/precision, negation missing/extra; latency p50, RTF; peak RAM = VmHWM процесса на модель; CPU avg = процессорное время всех потоков / wall-clock (100 % = 1 ядро, максимум ~400 % на 4 vCPU); cold load; cost.
-- Ключи API использовались только через временное окружение, удалены; в конфиги/результаты не записаны.
-- Новые модели добавлены после основного прогона: GigaAM v4 (RNN-T/CTC, MIT), Deepgram Nova-3 Medical Multilingual, Cohere Transcribe 2 (не поддерживает русский), вариант Deepgram без diarize/punctuate/smart_format (2026-12-20); Yandex SpeechKit v3 `deferred-general` (2026-12-21).
+## Условия экспериментов
+
+- **Золотой набор:** 29 принятых отрезков. Размечено 30 отрезков (`cardio-05` исключён), 8 отрезков не передавались на разметку. Разметка, IAA и адъюдикация описаны в [reports/annotation-iaa.md](annotation-iaa.md).
+- **Локальные модели:** все 29 отрезков, 58,25 минуты аудио. Виртуальная машина `stt-bench` (`Standard_D4as_v5`, 4 vCPU, 16 ГБ). Сервис `stt-service` перезапускался перед каждой моделью, чтобы значения памяти и холодной загрузки относились к конкретной модели.
+- **Платные API:** 10 отрезков (исходные три — `uzd-2025-p2-d01`, `cardio-01`, `onco-s1-01`; семь дополнительных — `uzd-2025-p2-d02`, `uzd-2025-p1-t01`, `cardio-02`, `onco-s1-02`, `pediatriya-01`, `pediatriya-02`, `pediatriya-03`), суммарно 19,69 минуты. Для `openrouter_chirp3` 21 декабря выборка расширена с трёх до десяти отрезков (с 6,13 до 19,69 минуты). Прямое сравнение с локальными моделями на 29 отрезках некорректно из-за различия выборок.
+- **Метрики:** WER и CER; term recall по глоссарию `config/medical_terms.yaml`; critical recall и critical precision; negation missing и negation extra; latency p50; RTF; peak RAM (VmHWM процесса модели); CPU avg (процессорное время всех потоков, делённое на wall-clock; 100 % соответствует одному ядру, максимум около 400 % на 4 vCPU); cold load; стоимость.
+- **Безопасность ключей:** ключи API передавались только через временное окружение и были удалены; в конфигурации и результаты они не записывались.
+- **Состав после основного прогона:** добавлены GigaAM v4 (RNN-T и CTC, MIT), Deepgram Nova-3 Medical Multilingual, Cohere Transcribe 2 (русский язык не поддерживается) и вариант Deepgram без `diarize`, `punctuate`, `smart_format` (20 декабря 2026 года); Yandex SpeechKit v3 `deferred-general` (21 декабря 2026 года).
 
 ## Сводная таблица
 
@@ -38,75 +39,75 @@
 | yandex_speechkit_v3 | 10 | 0.107 | 0.041 | 0.963 | 0.625 | 0.469 | 0.000 | 0.100 | 0.070 | 8.16 | — | — | — | 0.0492 |
 
 
-Примечание: API-модели прогнаны на 10 отрезках (3 исходных + 7 дополнительных, 19.69 мин). Стоимость указана за фактическую выборку (10 отрезков); за час: Deepgram $0.46, OpenAI $0.36, Scribe $0.22, OpenRouter GPT-4o $0.21, Yandex $0.15, Chirp-3 $0.96, Azure $1.00, Deepgram Medical ~$0.55, MAI-Transcribe-2.5 ~$0.10. На 10 отрезках `deepgram_nova3_plain` оказался хуже базового `deepgram_nova3` (0.113 vs 0.096), а `critical recall = 0` у plain связан с форматом чисел/единиц без пунктуации.
+Примечание. Облачные API проверялись на 10 отрезках (три исходных и семь дополнительных, 19,69 минуты). Стоимость приведена за фактическую выборку из 10 отрезков; в пересчёте на час аудио она составляет: Deepgram — $0,46, OpenAI — $0,36, Scribe — $0,22, OpenRouter GPT-4o — $0,21, Yandex — $0,15, Chirp-3 — $0,96, Azure — $1,00, Deepgram Medical — около $0,55, MAI-Transcribe-2.5 — около $0,10. На 10 отрезках `deepgram_nova3_plain` уступил базовому `deepgram_nova3` (0,113 против 0,096), а нулевой critical recall варианта plain связан с форматом записи чисел и единиц без пунктуации.
 
-## Новые модели и варианты параметров (2026-12-20)
+## Новые модели и варианты параметров (20 декабря 2026 года)
 
-- **`gigaam_v4_rnnt`** (29 отрезков, transformers `ai-sage/GigaAM-v4` revision=rnnt, CPU fp32): **WER 0.082**, CER 0.033, term recall 0.981, critical recall 0.847, critical precision 1.000, negation missing 0.103, RTF 0.121, latency p50 13.11 s, peak RAM 3006 MB, CPU 196 %, cold load 5.4 s; MIT. Лучший результат по всем основным метрикам.
-- **`gigaam_v4_ctc`** (29): WER 0.085, CER 0.030, term recall 0.962, critical recall 0.840, RTF 0.119, latency p50 12.64 s, peak RAM 3104 MB, CPU 196 %, cold load 10.1 s; MIT.
-- **`deepgram_nova3_medical`** (10): WER 0.137, CER 0.077, term recall 1.000, critical recall 0.406, RTF 0.022, p50 2.63 с; на 3 исходных отрезках было WER 0.174 (усечение на `onco-s1-01`), на 7 новых — 0.121; обычный `deepgram_nova3` на тех же 10 — WER 0.096.
-- **`deepgram_nova3` без diarization/punctuation/smart_format** (`deepgram_nova3_plain`, 10): WER **0.113** против 0.096 у базового `deepgram_nova3`, CER 0.074 против 0.042, critical recall 0.000 против 0.506; на 3 исходных отрезках было 0.041 против 0.053. На расширенной выборке plain хуже — улучшение на 3 отрезках оказалось особенностью выборки; оставлять дефолтный режим (diarize/punctuate/smart_format).
-- **`cohere_transcribe_v2`** (`cohere/transcribe-2` через OpenRouter): **не поддерживает русский** — `400 Unsupported language: 'ru'` (14 языков без русского); проба без `language` (auto) вернула транслитерированную бессмыслицу. В сравнение WER не включена.
+- **`gigaam_v4_rnnt`** (29 отрезков; transformers `ai-sage/GigaAM-v4`, revision `rnnt`, CPU fp32): WER 0,082; CER 0,033; term recall 0,981; critical recall 0,847; critical precision 1,000; negation missing 0,103; RTF 0,121; latency p50 13,11 с; peak RAM 3 006 МБ; CPU 196 %; cold load 5,4 с; лицензия MIT. Наилучшие значения по основным метрикам среди локальных моделей.
+- **`gigaam_v4_ctc`** (29 отрезков): WER 0,085; CER 0,030; term recall 0,962; critical recall 0,840; RTF 0,119; latency p50 12,64 с; peak RAM 3 104 МБ; CPU 196 %; cold load 10,1 с; лицензия MIT.
+- **`deepgram_nova3_medical`** (10 отрезков): WER 0,137; CER 0,077; term recall 1,000; critical recall 0,406; RTF 0,022; p50 2,63 с. На трёх исходных отрезках WER составлял 0,174 (усечение на `onco-s1-01`), на семи дополнительных — 0,121; базовый `deepgram_nova3` на тех же 10 отрезках показал WER 0,096.
+- **`deepgram_nova3_plain`** (10 отрезков; без `diarize`, `punctuate`, `smart_format`): WER 0,113 против 0,096 у базового режима; CER 0,074 против 0,042; critical recall 0,000 против 0,506. На трёх исходных отрезках соотношение было обратным (0,041 против 0,053), однако на расширенной выборке оно не воспроизвелось. Рекомендуется сохранять режим по умолчанию (`diarize`, `punctuate`, `smart_format`).
+- **`cohere_transcribe_v2`** (`cohere/transcribe-2` через OpenRouter): русский язык не поддерживается, API возвращает `400 Unsupported language: 'ru'` (поддерживается 14 языков без русского); запрос без параметра `language` (автоопределение) дал транслитерированный бессмысленный текст. В сравнение по WER модель не включена.
 
-## Yandex SpeechKit v3 (2026-12-21)
+## Yandex SpeechKit v3 (21 декабря 2026 года)
 
-- **`yandex_speechkit_v3`** (10 отрезков, gRPC v3 `AsyncRecognizer.RecognizeFile`, модель `deferred-general`, API-ключ сервисного аккаунта `stt-benchmark` с ролью `ai.speechkit-stt.user`): WER **0.107**, CER 0.041, term recall 0.963, critical recall 0.625, critical precision 0.469, negation missing 0.000, negation extra 0.100, RTF 0.070, p50 8.16 с, стоимость $0.0492 (~$0.15/час).
-- Для сравнения `yandex_speechkit` (v1, sync recognize) на тех же 10 отрезках: WER 0.113, CER 0.045, term recall 0.963, critical recall 0.625, RTF 0.085, p50 9.62 с. v3 немного точнее и быстрее при той же цене.
-- Стриминг `Recognizer.RecognizeStreaming`: теги `general` и `general:rc` вернули одинаковый текст (сейчас это одна и та же модель).
-- Учитывали `final_refinement.normalized_text`: при включённой нормализации v3 отдаёт числа в числовом виде только в этом событии; если брать сырые `final`, WER и critical recall занижаются (числа приходят словами).
+- **`yandex_speechkit_v3`** (10 отрезков; gRPC v3 `AsyncRecognizer.RecognizeFile`, модель `deferred-general`, API-ключ сервисного аккаунта `stt-benchmark` с ролью `ai.speechkit-stt.user`): WER 0,107; CER 0,041; term recall 0,963; critical recall 0,625; critical precision 0,469; negation missing 0,000; negation extra 0,100; RTF 0,070; p50 8,16 с; стоимость $0,0492 (около $0,15 за час).
+- **Сравнение с v1** (`yandex_speechkit`, синхронное распознавание) на тех же 10 отрезках: WER 0,113; CER 0,045; term recall 0,963; critical recall 0,625; RTF 0,085; p50 9,62 с. Вариант v3 несколько точнее и быстрее при той же стоимости.
+- **Потоковый режим** (`Recognizer.RecognizeStreaming`): теги `general` и `general:rc` вернули идентичный текст, что указывает на использование одной модели.
+- **Нормализация:** при включённой нормализации v3 передаёт числа в числовой форме только в событии `final_refinement.normalized_text`. Использование сырых событий `final`, где числа записаны словами, завышает WER и занижает critical recall.
 
-## Дополнение: GigaAM Multilingual v2, whisper coriollon, MAI-Transcribe-2.5
+## Дополнение: GigaAM Multilingual v2, Whisper coriollon, MAI-Transcribe-2.5
 
-- **`gigaam_multilingual_v2_rnnt`** (29 отрезков, transformers `ai-sage/GigaAM-Multilingual-v2`, revision=rnnt, CPU fp32, язык ru): **WER 0.0725** (лучший), CER 0.0305, term recall 1.000, critical recall 0.847, critical precision ~1.0, negation missing 0.069, RTF 0.419, p50 44.3 с, peak RAM 6670 MB, CPU 198 %, load 6.0 с; MIT. Качество лучше, но RTF 0.419 > 0.3 и память ближе к лимиту — подходит для batch-режима, не для финального realtime-критерия.
-- **`whisper_coriollon`** (`whisper-coriollon-ct2-int8`, 29): WER 0.148, CER 0.091, term recall 0.981, critical recall 0.045, critical precision 0.125, negation missing 0.310, RTF 0.517, p50 60.9 с, peak RAM 1720 MB, CPU 362 %, load 6.0 с. На нашем медицинском наборе уступил `whisper_podlodka` по WER (.127) и резко просел по critical-числам (вероятно формат чисел/единиц).
-- **`microsoft_mai_transcribe_2_5`** (10 отрезков, OpenRouter): WER **0.086** (лучший среди API на 10 отрезках), CER 0.031, term recall 1.000, critical recall 0.750, negation missing 0.300, RTF 0.035, p50 3.86 с, стоимость $0.0329; на 3 исходных было 0.091.
-- **`elevenlabs/scribe-v3-live`**: на OpenRouter отсутствует — `400 Model elevenlabs/scribe-v3-live does not exist`; в каталоге OpenRouter есть только `elevenlabs/scribe-v2` и `elevenlabs/scribe-v2-medical`. Live-вариант к тому же потоковый и в публичном RU-лидерборде слабее batch (3.8 % vs 2.4 %); для batch нужен `scribe-v3` с прямым ключом ElevenLabs либо `scribe-v2-medical` через OpenRouter.
-- **Parakeet Ultra** — опционально, не прогонялась (модель не установлена на VM).
+- **`gigaam_multilingual_v2_rnnt`** (29 отрезков; transformers `ai-sage/GigaAM-Multilingual-v2`, revision `rnnt`, CPU fp32, язык `ru`): WER 0,0725 (лучший результат); CER 0,0305; term recall 1,000; critical recall 0,847; critical precision ≈1,0; negation missing 0,069; RTF 0,419; p50 44,3 с; peak RAM 6 670 МБ; CPU 198 %; cold load 6,0 с; лицензия MIT. Качество выше, чем у GigaAM v4 RNN-T, однако RTF 0,419 превышает порог 0,3, а память близка к лимиту; модель применима в пакетном режиме, но не как основной интерактивный вариант.
+- **`whisper_coriollon`** (`whisper-coriollon-ct2-int8`, 29 отрезков): WER 0,148; CER 0,091; term recall 0,981; critical recall 0,045; critical precision 0,125; negation missing 0,310; RTF 0,517; p50 60,9 с; peak RAM 1 720 МБ; CPU 362 %; cold load 6,0 с. Уступил `whisper_podlodka` по WER (0,127) и резко снизил показатели сохранности критичных чисел, вероятно из-за формата записи чисел и единиц.
+- **`microsoft_mai_transcribe_2_5`** (10 отрезков, OpenRouter): WER 0,086 (лучший среди облачных API на 10 отрезках); CER 0,031; term recall 1,000; critical recall 0,750; negation missing 0,300; RTF 0,035; p50 3,86 с; стоимость $0,0329. На трёх исходных отрезках WER составлял 0,091.
+- **`elevenlabs/scribe-v3-live`:** на OpenRouter модель отсутствует, API возвращает `400 Model elevenlabs/scribe-v3-live does not exist`; доступны только `elevenlabs/scribe-v2` и `elevenlabs/scribe-v2-medical`. Потоковый live-вариант в публичном русскоязычном лидерборде уступает пакетному (3,8 % против 2,4 %); для пакетной обработки требуется `scribe-v3` при прямом ключе ElevenLabs либо `scribe-v2-medical` через OpenRouter.
+- **Parakeet Ultra:** не проверялась, поскольку модель не установлена на виртуальной машине.
 
-## Вердикты по моделям
+## Выводы по моделям
 
-- **`gigaam_v4_rnnt` — primary-кандидат:** лучший WER 0.082, CER 0.033, term recall 0.981, critical recall 0.847, critical precision 1.000, RTF 0.121 (<0.3), peak RAM 3006 MB (<7.6 GB), CPU 196 %, cold load 5.4 с; MIT.
-- **`gigaam_v4_ctc` — fallback-кандидат:** WER 0.085, CER 0.030, term recall 0.962, critical recall 0.840, RTF 0.119, peak RAM 3104 MB, cold load 10.1 с; MIT.
-- **`gigaam_v3_e2e_rnnt`:** WER 0.110, CER 0.047, term recall 0.949, critical recall 0.722, RTF 0.097, peak RAM 2038 MB — уступает v4 по качеству; оставить как проверенный резерв/для сравнения.
-- **`gigaam_v3_e2e_ctc`:** WER 0.130, RTF 0.083, peak RAM 2026 MB, critical recall 0.771; MIT.
-- `whisper_podlodka`: WER 0.127, term recall 0.981 (лучший у v3), critical recall 0.608, negation missing 0.414, RTF 0.503 (>0.3), peak RAM 1716 MB, CPU 364 % — не проходит по RTF для финальной модели.
-- `whisper_turbo`: WER 0.148, лучшая critical recall 0.861, RTF 0.637 (>0.3), peak RAM 2084 MB, CPU 368 % — слишком медленная для финального CPU-пайплайна.
-- `parakeet_v3`: WER 0.203, CER 0.099, critical recall 0.613, RTF 0.128, peak RAM 3592 MB — уступает GigaAM.
-- `t_one`: WER 0.245, CER 0.123, critical recall 0, RTF 0.081, peak RAM 5367 MB — не рекомендован.
-- `vosk_small`: WER 0.381, RTF 0.063, peak RAM 463 MB, critical recall 0 — только ультра-лёгкий baseline.
-- API (n=10): MAI-Transcribe-2.5 0.086 (лучший), Deepgram base 0.096, OpenRouter GPT-4o 0.106, OpenAI GPT-4o 0.108, Deepgram plain 0.113, Yandex 0.113, Azure 0.116, Scribe v2 0.127, Deepgram Medical 0.137; `openrouter_chirp3` 0.129. Deepgram/Azure/MAI — облачные кандидаты при допустимости 152-ФЗ/PHI; для self-hosted primary не выбираются.
+- **`gigaam_v4_rnnt` — основной кандидат:** WER 0,082; CER 0,033; term recall 0,981; critical recall 0,847; critical precision 1,000; RTF 0,121 (<0,3); peak RAM 3 006 МБ (<7,6 ГБ); CPU 196 %; cold load 5,4 с; лицензия MIT.
+- **`gigaam_v4_ctc` — резервный кандидат:** WER 0,085; CER 0,030; term recall 0,962; critical recall 0,840; RTF 0,119; peak RAM 3 104 МБ; cold load 10,1 с; лицензия MIT.
+- **`gigaam_v3_e2e_rnnt`:** WER 0,110; CER 0,047; term recall 0,949; critical recall 0,722; RTF 0,097; peak RAM 2 038 МБ. Уступает v4 по качеству, сохраняется как проверенный резерв для сравнения.
+- **`gigaam_v3_e2e_ctc`:** WER 0,130; RTF 0,083; peak RAM 2 026 МБ; critical recall 0,771; лицензия MIT.
+- **`whisper_podlodka`:** WER 0,127; term recall 0,981; critical recall 0,608; negation missing 0,414; RTF 0,503 (>0,3); peak RAM 1 716 МБ; CPU 364 %. Не проходит по критерию RTF для основной модели.
+- **`whisper_turbo`:** WER 0,148; critical recall 0,861 (наибольшее значение среди рассмотренных моделей); RTF 0,637 (>0,3); peak RAM 2 084 МБ; CPU 368 %. Слишком медленная для основного CPU-конвейера.
+- **`parakeet_v3`:** WER 0,203; CER 0,099; critical recall 0,613; RTF 0,128; peak RAM 3 592 МБ. Уступает GigaAM.
+- **`t_one`:** WER 0,245; CER 0,123; critical recall 0; RTF 0,081; peak RAM 5 367 МБ. Не рекомендуется.
+- **`vosk_small`:** WER 0,381; RTF 0,063; peak RAM 463 МБ; critical recall 0. Пригодна только как сверхлёгкая базовая модель.
+- **Облачные API (n = 10):** MAI-Transcribe-2.5 — 0,086 (лучший результат); Deepgram Nova-3 — 0,096; OpenRouter GPT-4o — 0,106; Yandex SpeechKit v3 — 0,107; OpenAI GPT-4o — 0,108; Deepgram plain — 0,113; Yandex SpeechKit v1 — 0,113; Azure — 0,116; Scribe v2 — 0,127; Chirp-3 — 0,129; Deepgram Medical — 0,137. Deepgram, Azure и MAI — облачные кандидаты при допустимости требований 152-ФЗ и политики PHI; в качестве основной локальной модели они не рассматриваются.
 
-## Эксперименты по улучшению (одно изменение на прогон)
+## Эксперименты с настройками и постобработкой (одно изменение на прогон)
 
-| эксперимент | base | изменение | WER | CER | term recall | critical recall / precision | RTF | latency p50, с | вывод |
+| эксперимент | базовая модель | изменение | WER | CER | term recall | critical recall / precision | RTF | latency p50, с | вывод |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|
-| Hotwords + initial_prompt | `whisper_podlodka` (29) | глоссарий `medical_terms.yaml` + prompt | 0.127 → **1.000** | 0.066 → 1.000 | 0.981 → 0.000 | 0.608/0.686 → 0/0 | 0.503 → 0.442 | 61.35 → 49.55 | 17/29 пустых, остальные только пунктуация; не использовать |
+| Hotwords + initial_prompt | `whisper_podlodka` (29) | глоссарий `medical_terms.yaml` + prompt | 0.127 → **1.000** | 0.066 → 1.000 | 0.981 → 0.000 | 0.608/0.686 → 0/0 | 0.503 → 0.442 | 61.35 → 49.55 | 17 пустых ответов из 29, в остальных только пунктуация; не использовать |
 | Two-pass | `whisper_podlodka` (29) | draft GigaAM RNNT → Whisper с draft в initial_prompt | 0.127 → **0.354** | 0.066 → 0.314 | 0.981 → 0.724 | 0.608/0.686 → 0.505/0.618 | 0.503 → 0.587 | 61.35 → 72.95 (вкл. draft) | WER +22.7 п.п., 3 новых critical-токена; не использовать |
-| Chunking 30 с / overlap 3 с | `gigaam_v3_e2e_rnnt` (29) | клиентские чанки 30 с/3 с | 0.110 → **0.135** | 0.047 → 0.072 | 0.949 → 0.987 | 0.722/0.877 → 0.596/0.771 | 0.097 → 0.105 | 10.60 → 12.25 | WER +2.5 п.п., critical recall −12.6 п.п.; оставить внутренний режим сервиса |
-| LLM-коррекция | `gigaam_v3_e2e_rnnt` (29) | production `TranscriptionCorrector` | 0.110 → **0.094** | 0.047 → 0.042 | 0.949 → 0.962 | 0.722/0.877 → 0.722/0.877 | 0.097 → 0.157 | 10.60 → 17.68 | WER −1.6 п.п., CER лучше; 28/29 изменены, 0 новых critical-токенов, нет раздутых ответов; опционально |
-| Параметры Deepgram | `deepgram_nova3` (10) | выкл. diarize/punctuate/smart_format | 0.096 → **0.113** | 0.042 → 0.074 | 1.000 → 1.000 | 0.506/0.625 → 0/0 | 0.023 → 0.021 | 2.65 → 2.30 | на 10 отрезках plain хуже (было 0.041 vs 0.053 на 3); оставить дефолты |
-| Диаризация «Врач/Пациент» | — | 10 диалогов | — | — | — | — | — | — | не выполнена: в наборе 29 монологов, нет 10 диалогов |
+| Chunking 30 с / overlap 3 с | `gigaam_v3_e2e_rnnt` (29) | клиентские чанки 30 с/3 с | 0.110 → **0.135** | 0.047 → 0.072 | 0.949 → 0.987 | 0.722/0.877 → 0.596/0.771 | 0.097 → 0.105 | 10.60 → 12.25 | WER +2.5 п.п., critical recall −12.6 п.п.; сохранить внутренний режим сервиса |
+| LLM-коррекция | `gigaam_v3_e2e_rnnt` (29) | production `TranscriptionCorrector` | 0.110 → **0.094** | 0.047 → 0.042 | 0.949 → 0.962 | 0.722/0.877 → 0.722/0.877 | 0.097 → 0.157 | 10.60 → 17.68 | WER −1.6 п.п., CER улучшился; изменены 28 из 29 ответов, новых critical-токенов нет, раздутые ответы отсутствуют; опционально |
+| Параметры Deepgram | `deepgram_nova3` (10) | выкл. diarize/punctuate/smart_format | 0.096 → **0.113** | 0.042 → 0.074 | 1.000 → 1.000 | 0.506/0.625 → 0/0 | 0.023 → 0.021 | 2.65 → 2.30 | на 10 отрезках вариант plain хуже (на 3 отрезках было 0.041 против 0.053); сохранить настройки по умолчанию |
+| Диаризация «врач — пациент» | — | 10 диалогов | — | — | — | — | — | — | не выполнена: набор содержит 29 монологов и не включает диалоги |
 
-## Адаптация моделей (шум, диалоги, термины)
+## Адаптация моделей: шум, диалоги, термины
 
-- **Открытые веса, дообучение на аудио+тексте:** GigaAM v4 RNN-T/CTC и Multilingual v2 (MIT; рецепты CTC/RNN-T/SSL на PyTorch Lightning в `salute-developers/GigaAM`), Whisper (MIT; Hugging Face/LoRA, CT2), Parakeet v3 (CC-BY-4.0; NeMo), T-One (Apache-2.0; открытая архитектура, меньше готовых рецептов), Vosk (Kaldi-рецепты, практически нецелесообразно).
-- **Только текстовая адаптация без дообучения весов:** Whisper `initial_prompt` (осторожно: на Podlodka prompt с hotwords дал 17/29 пустых ответов), LLM-пост-коррекция (WER 0,110 → 0,094 на GigaAM v3 RNN-T), keyterms/phrase list: Deepgram Nova-3 (~100 терминов), ElevenLabs Scribe v2 (до 1000 batch), Azure/MAI-Transcribe-2.5 phrase list (MAI в Azure — до 10 000 слов), OpenAI `prompt`/`keywords` (~224 токена), Yandex SpeechKit — расширение модели по запросу провайдера.
-- **Диаризация для будущих диалогов:** Deepgram (`diarize=true`), ElevenLabs, Azure — в API; для self-hosted — внешний модуль (pyannote.audio/NeMo) к GigaAM/Whisper.
-- **Приоритет для дообучения:** GigaAM v4/Multilingual v2 (основной, MIT, русскоязычный), Whisper (второй, GPU); Parakeet v3 — альтернатива; облачные API — fallback и keyterms. Для шумного среза и диалогов нужны отдельные данные с согласиями, отложенная выборка и контроль critical recall/negation.
+- **Открытые веса и дообучение на аудио и тексте:** GigaAM v4 RNN-T/CTC и Multilingual v2 (MIT; рецепты дообучения CTC, RNN-T и SSL на PyTorch Lightning в репозитории `salute-developers/GigaAM`), Whisper (MIT; Hugging Face/LoRA, CT2), Parakeet v3 (CC-BY-4.0; NeMo), T-One (Apache-2.0; открытая архитектура при меньшем числе готовых рецептов), Vosk (рецепты Kaldi, практическая целесообразность ограничена).
+- **Текстовая адаптация без изменения весов:** `initial_prompt` в Whisper (с ограничением: на Podlodka prompt с hotwords дал 17 пустых ответов из 29), LLM-пост-коррекция (WER 0,110 → 0,094 на GigaAM v3 RNN-T), keyterms и phrase list: Deepgram Nova-3 (до ~100 терминов), ElevenLabs Scribe v2 (до 1 000 в пакетном режиме), Azure/MAI-Transcribe-2.5 phrase list (MAI в Azure — до 10 000 слов), OpenAI `prompt`/`keywords` (~224 токена), Yandex SpeechKit — расширение модели по запросу провайдера.
+- **Диаризация для будущих диалогов:** в облачных API — Deepgram (`diarize=true`), ElevenLabs, Azure; для локальных моделей — внешний модуль (pyannote.audio или NeMo) совместно с GigaAM или Whisper.
+- **Приоритет для дообучения:** GigaAM v4/Multilingual v2 (основной вариант, MIT, русскоязычные модели), Whisper (второй вариант, требуется GPU); Parakeet v3 — альтернатива; облачные API — резервное решение и источник текстовых настроек. Для шумной выборки и диалогов необходимы отдельные данные с согласиями, отложенная тестовая выборка и контроль critical recall и отрицаний.
 
 ## Рекомендация по выбору модели
 
-- **Primary (realtime/CPU-бюджет RTF<0.3):** `gigaam_v4_rnnt` — WER 0.082, RTF 0.121, peak RAM 3006 MB.
-- **Batch-вариант с лучшим WER:** `gigaam_multilingual_v2_rnnt` — WER 0.0725, term recall 1.000, но RTF 0.419 и peak RAM 6670 MB; использовать, если допустим batch и можно ускорить (ONNX int8) — это отдельная проверка.
-- **Fallback:** `gigaam_v4_ctc` (self-hosted); облачный fallback при допустимости 152-ФЗ/PHI — `microsoft_mai_transcribe_2_5` (WER 0.086 на 10 отрезках, $0.10/ч) или `deepgram_nova3` (WER 0.096 на 10 отрезках, дефолтный режим).
-- **Post-processing:** LLM-коррекцию можно включать опционально (по замеру на v3 RNNT WER 0.110→0.094), с контролем latency/стоимости и галлюцинаций; проверить на v4.
-- Ограничения: у v4 остаются negation errors (missing 0.103); глоссарий 9 терминов ограничен — критерий «WER медтерминов ≤12 %» нужно подтвердить на расширенном глоссарии/датасете. Решение в RFC и `models.stt` не зафиксировано — ждёт подтверждения владельца.
+- **Основной вариант (интерактивный режим, CPU-бюджет, RTF < 0,3):** `gigaam_v4_rnnt` — WER 0,082, RTF 0,121, peak RAM 3 006 МБ.
+- **Пакетный вариант с минимальным WER:** `gigaam_multilingual_v2_rnnt` — WER 0,0725, term recall 1,000, однако RTF 0,419 и peak RAM 6 670 МБ. Применение возможно при отсутствии требований к интерактивности и после отдельной проверки ускорения (ONNX int8).
+- **Резервный вариант:** `gigaam_v4_ctc` (локальный); облачный резерв при допустимости требований 152-ФЗ и политики PHI — `microsoft_mai_transcribe_2_5` (WER 0,086 на 10 отрезках, $0,10 за час) или `deepgram_nova3` (WER 0,096 на 10 отрезках, режим по умолчанию).
+- **Постобработка:** LLM-коррекция допустима как опциональный этап (по измерению на GigaAM v3 RNN-T: WER 0,110 → 0,094) с контролем задержки, стоимости и галлюцинаций; для GigaAM v4 требуется отдельная проверка.
+- **Ограничения:** у GigaAM v4 сохраняются ошибки отрицаний (negation missing 0,103); глоссарий из 9 терминов ограничен, поэтому критерий «WER медицинских терминов ≤ 12 %» требует подтверждения на расширенном глоссарии и наборе данных. Решение в RFC и `models.stt` не зафиксировано и ожидает подтверждения владельца.
 
-## Артефакты и воспроизводимость
+## Материалы и воспроизводимость
 
-- Исходные JSONL/MD-результаты по моделям и экспериментам — в каталоге `results/` (не коммитится, генерируется харнессом).
-- Эксперименты: `bench.cli` + скрипты `run_experiment.py` / LLM-коррекция; сводки — в таблицах выше.
-- IAA и адъюдикация: [reports/annotation-iaa.md](annotation-iaa.md).
+- Исходные результаты в форматах JSONL и MD по моделям и экспериментам находятся в каталоге `results/` (не включён в git и генерируется харнессом).
+- Эксперименты выполнены средствами `bench.cli` и скриптов `run_experiment.py` и LLM-коррекции; сводки приведены в таблицах выше.
+- Описание IAA и адъюдикации: [reports/annotation-iaa.md](annotation-iaa.md).
 - Манифест набора: [dataset/medical_gold/manifest.yaml](../dataset/medical_gold/manifest.yaml).
 
 ## Источники и этика
@@ -117,8 +118,8 @@
   - [Кардиология-2025](https://rutube.ru/video/c7cbfc83c02797572cb1b27860677e66/)
   - [II Московская онкологическая конференция, 1-я сессия (2024)](https://rutube.ru/video/e4a9d92887106a8aa0235c2e0b75cef1/)
   - [Педиатрия будущего](https://rutube.ru/video/f1fbb187fca4ad09ff493701d5f21119/)
-- **Использование.** Короткие фрагменты (1,5–3 минуты) используются только для исследовательской оценки качества распознавания речи; источник и таймкоды указаны в `dataset/medical_gold/manifest.yaml`.
-- **Что не публикуется.** Аудиозаписи и полные эталонные расшифровки остаются локальными и не распространяются; в репозитории публикуются только метаданные, код, агрегированные метрики и короткие иллюстративные цитаты. Имена и голоса дикторов обезличены; идентификация личности не проводится.
-- **Удаление по запросу.** Если вы являетесь правообладателем записи или диктором и хотите удалить фрагмент либо исправить данные, напишите на [info@lissa-health.com](mailto:info@lissa-health.com) — соответствующие материалы будут удалены или скорректированы.
-- **Коммерческое использование.** Для использования расшифровок или аудио за пределами исследовательской оценки требуется отдельное согласие правообладателя.
+- **Использование.** Короткие фрагменты длительностью 1,5–3 минуты используются исключительно для исследовательской оценки качества распознавания речи; источник и таймкоды приведены в `dataset/medical_gold/manifest.yaml`.
+- **Публикация данных.** Аудиозаписи и полные эталонные расшифровки остаются локальными и не распространяются; в репозитории публикуются метаданные, код, агрегированные метрики и короткие иллюстративные цитаты. Имена и голоса дикторов обезличены; идентификация личности не проводится.
+- **Удаление по запросу.** Правообладатель записи или диктор может запросить удаление фрагмента или исправление данных по адресу [info@lissa-health.com](mailto:info@lissa-health.com); соответствующие материалы будут удалены или скорректированы.
+- **Коммерческое использование.** Использование расшифровок или аудио за пределами исследовательской оценки требует отдельного согласия правообладателя.
 
