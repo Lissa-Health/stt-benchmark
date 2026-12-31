@@ -11,3 +11,6 @@ dataset/gold/*/ref.txt
 
 # Conference sources, cut segments and reference texts stay local
 audio/
+
+# oh-my-opencode-slim
+.slim/
