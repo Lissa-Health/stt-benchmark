@@ -49,18 +49,24 @@ def percentile(values, pct):
     return ordered[max(1, math.ceil(pct / 100 * len(ordered))) - 1]
 
 
-def stream_once(model: str, messages: list, api_key: str, max_tokens: int = 220) -> dict:
+def stream_once(model: str, messages: list, api_key: str, max_tokens: int = 220,
+                endpoint: str = ENDPOINT, auth_style: str = "api-key") -> dict:
     payload = json.dumps(
         {"model": model, "messages": messages, "stream": True,
          "stream_options": {"include_usage": True}, "max_completion_tokens": max_tokens},
         ensure_ascii=False,
     ).encode("utf-8")
+    auth = (
+        {"api-key": api_key}
+        if auth_style == "api-key"
+        else {"Authorization": api_key if api_key.lower().startswith("bearer ") else f"Bearer {api_key}"}
+    )
     req = urllib.request.Request(
-        ENDPOINT,
+        endpoint,
         data=payload,
         method="POST",
         headers={
-            "api-key": api_key,
+            **auth,
             "Content-Type": "application/json",
             "Accept": "text/event-stream",
         },
@@ -126,22 +132,25 @@ def agg(runs, key):
 def main() -> int:
     parser = argparse.ArgumentParser(description="Hosted LLM streaming benchmark (LIS-1146)")
     parser.add_argument("--models", default="gpt-6-luna-2,gpt-6.2-sol")
+    parser.add_argument("--endpoint", default=ENDPOINT)
+    parser.add_argument("--auth-style", default="api-key", choices=["api-key", "bearer"])
+    parser.add_argument("--key-name", default="AI_AZURE_API_KEY")
     parser.add_argument("--runs", type=int, default=10)
     parser.add_argument("--tool-runs", type=int, default=5)
     parser.add_argument("--out", default="audio/voice_chat/llm/hosted-meg­arouter.json")
     args = parser.parse_args()
 
-    api_key = os.environ.get("AI_AZURE_API_KEY", "")
+    api_key = os.environ.get(args.key_name, "")
     if not api_key:
-        # Fallback: parse a dotenv file directly (values may contain shell
+        # Fallback: parse dotenv files directly (values may contain shell
         # metacharacters; never sourced, never printed).
-        env_file = Path(os.environ.get("LIS1146_ENV_FILE", "/tmp/azure1146.env"))
-        if env_file.exists():
-            for line in env_file.read_text(encoding="utf-8").splitlines():
-                if line.startswith("AI_AZURE_API_KEY="):
-                    api_key = line.split("=", 1)[1].strip().strip('"').strip("'")
+        for env_file in [Path(p) for p in os.environ.get("LIS1146_ENV_FILES", "/tmp/ce1146.env").split(":")]:
+            if env_file.exists():
+                for line in env_file.read_text(encoding="utf-8").splitlines():
+                    if line.startswith(f"{args.key_name}="):
+                        api_key = line.split("=", 1)[1].strip().strip('"').strip("'")
     if not api_key:
-        raise SystemExit("AI_AZURE_API_KEY not in env")
+        raise SystemExit(f"{args.key_name} not in env")
 
     answer_msgs = [{"role": "system", "content": SYSTEM}] + HISTORY + [
         {"role": "user", "content": USER}
@@ -155,7 +164,7 @@ def main() -> int:
         errors = []
         for _ in range(args.runs):
             try:
-                runs.append(stream_once(model, answer_msgs, api_key))
+                runs.append(stream_once(model, answer_msgs, api_key, endpoint=args.endpoint, auth_style=args.auth_style))
             except Exception as e:  # noqa: BLE001 - record per-run failure
                 errors.append(f"{type(e).__name__}: {str(e)[:160]}")
         print(f"== {model} tool x{args.tool_runs} ==", flush=True)
@@ -163,7 +172,7 @@ def main() -> int:
         tool_errors = []
         for _ in range(args.tool_runs):
             try:
-                tool_runs.append(stream_once(model, tool_msgs, api_key, max_tokens=80))
+                tool_runs.append(stream_once(model, tool_msgs, api_key, max_tokens=80, endpoint=args.endpoint, auth_style=args.auth_style))
             except Exception as e:  # noqa: BLE001
                 tool_errors.append(f"{type(e).__name__}: {str(e)[:160]}")
 
@@ -196,7 +205,7 @@ def main() -> int:
         }
         print(json.dumps(results[model], ensure_ascii=False)[:1200], flush=True)
 
-    summary = {"endpoint": ENDPOINT, "models": results}
+    summary = {"endpoint": args.endpoint, "auth_style": args.auth_style, "models": results}
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")

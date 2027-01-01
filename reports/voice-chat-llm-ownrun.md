@@ -82,3 +82,36 @@ the substitution; tool runs n=10.
 - Data terms unchanged: PHI prompts remain excluded until LIS-1142
   DPA/BAA/ZDR confirmation for this Azure resource; synthetic/deidentified
   only until then.
+
+## Addendum 2027-01-01 (owner: sol too expensive — find faster/cheaper)
+
+Owner rejected `gpt-6.2-sol` on cost and asked for Mistral Mini via
+OpenRouter plus any better Azure options. Same protocol (streaming,
+n=20 answer + n=10 tool per model; tool exactness counted both strict
+and fence-stripped, since Mistral wraps JSON in ```json fences).
+
+| Candidate (route) | TTFT p50/p95 | First answer p50/p95 | First sentence p50/p95 | tok/s | Tool JSON strict / fence-stripped | Cost/turn (measured tokens) |
+|---|---|---|---|---|---|---|
+| `mistralai/ministral-8b-2512` (OpenRouter) | 0.39 / 0.61 s | = TTFT | 0.65 / 1.14 s | 96.6 | 0/10 / **10/10** | 124 in × $0.15 + 220 out × $0.15 ≈ **$0.00005** |
+| `mistralai/mistral-small-2603` (OpenRouter) | 0.47 / 2.89 s | = TTFT | 0.85 / 3.19 s | 52.1 | 1/10 / **10/10** | 136 × $0.15 + 182 × $0.60 ≈ $0.00013 |
+| `gpt-6-luna` (Azure Foundry DataZone) | 3.23 / 3.81 s | 3.23 / 3.63 s (n=15) | 3.35 / 4.04 s (n=8) | 61.4 | 4/10 | no published price in config; luna class |
+| `muse-spark-1.3` (Azure Foundry) | 0.79 / 0.89 s* | — (no visible answer in 220 tokens) | — | 155.9 (reasoning) | 0/10 | — |
+
+\* `muse-spark-1.3` via chat-completions spent the whole completion
+budget on reasoning deltas (20/20 runs, empty content): unusable for
+voice without explicit reasoning-effort control. RU quality samples for
+both Mistral models were correct on dose (500 мг 2×/день with caveats).
+Ministral pricing derived from OpenRouter usage cost of the probe calls
+($0.15/1M in and out); mistral-small per clinical-engine catalog
+($0.15 in / $0.60 out per 1M).
+
+**Revised recommendation:** for the pilot's fast/cheap tier use
+**Ministral 8B via OpenRouter** — fastest and most consistent first
+answer measured (0.39 s p50, 0.61 s p95), cheapest per turn
+(~$0.05/1,000 turns at measured sizes), tool content 10/10 after fence
+strip (production must use native tool_calls/structured output, not
+prompt-JSON). Azure `gpt-6-luna-2` remains the cheapest Azure-native
+option ($0.12/1,000 measured basis) but ~8× slower to first answer than
+Ministral from our egress. `gpt-6.2-sol` is dropped per owner cost
+decision. OpenRouter data terms for PHI unchanged (LIS-1142): synthetic
+only until DPA.
