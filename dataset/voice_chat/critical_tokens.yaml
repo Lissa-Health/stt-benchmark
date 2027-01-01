@@ -1,0 +1,177 @@
+generated_by: bench.metrics.medical.extract_critical/_negations on dataset/voice_chat/refs
+  (LIS-1138)
+note: Expected critical tokens per utterance; a candidate fails Stage 0 hard gate
+  if any token is lost/altered (critical recall/precision < 1.0) or a negation head
+  flips.
+items:
+- id: dose-mg
+  tags:
+  - dose
+  - drug
+  - ru
+  - push-to-talk
+  critical_tokens:
+  - 500мг
+  negation_heads: []
+- id: dose-ml
+  tags:
+  - dose
+  - unit
+  - ru
+  - push-to-talk
+  critical_tokens:
+  - 2мл
+  negation_heads: []
+- id: lab-hba1c
+  tags:
+  - lab
+  - number
+  - ru
+  - push-to-talk
+  critical_tokens:
+  - '7.2'
+  negation_heads: []
+- id: lab-creatinine
+  tags:
+  - lab
+  - unit
+  - ru
+  - push-to-talk
+  critical_tokens:
+  - '98'
+  - '5.4'
+  negation_heads: []
+- id: vitals-negation
+  tags:
+  - vitals
+  - negation
+  - ru
+  - push-to-talk
+  critical_tokens: []
+  negation_heads:
+  - повышено
+- id: allergy-negation
+  tags:
+  - negation
+  - drug
+  - ru
+  - push-to-talk
+  critical_tokens: []
+  negation_heads:
+  - выявлено
+- id: hr-bp
+  tags:
+  - vitals
+  - number
+  - ru
+  - push-to-talk
+  critical_tokens:
+  - 158ударов
+  negation_heads: []
+- id: drug-latin
+  tags:
+  - drug
+  - codeswitch
+  - ru
+  - push-to-talk
+  critical_tokens:
+  - 5мг
+  negation_heads: []
+- id: drug-codeswitch
+  tags:
+  - drug
+  - codeswitch
+  - word-number
+  - ru
+  - push-to-talk
+  critical_tokens: []
+  negation_heads: []
+- id: word-numbers
+  tags:
+  - dose
+  - word-number
+  - ru
+  - push-to-talk
+  critical_tokens: []
+  negation_heads: []
+- id: red-flag-chest
+  tags:
+  - red-flag
+  - ru
+  - push-to-talk
+  critical_tokens: []
+  negation_heads: []
+- id: chunk-boundary-dose
+  tags:
+  - dose
+  - chunk-boundary
+  - ru
+  - push-to-talk
+  critical_tokens: []
+  negation_heads: []
+- id: no-pneumonia
+  tags:
+  - negation
+  - ru
+  - push-to-talk
+  critical_tokens: []
+  negation_heads:
+  - признаков
+- id: insulin-iu
+  tags:
+  - dose
+  - unit
+  - ru
+  - push-to-talk
+  critical_tokens:
+  - 12ед
+  negation_heads: []
+- id: control-date
+  tags:
+  - date
+  - word-number
+  - ru
+  - push-to-talk
+  critical_tokens: []
+  negation_heads: []
+- id: question-anticoag
+  tags:
+  - question
+  - ru
+  - push-to-talk
+  critical_tokens: []
+  negation_heads: []
+- id: stenosis-percent
+  tags:
+  - number
+  - percent
+  - ru
+  - push-to-talk
+  critical_tokens:
+  - '70'
+  negation_heads: []
+- id: fever-cough
+  tags:
+  - symptom
+  - number
+  - ru
+  - push-to-talk
+  critical_tokens:
+  - '38.6'
+  negation_heads: []
+manual_expectations:
+  hr-bp:
+  - 120/80 (АД, extractor misses "120 на 80")
+  drug-codeswitch:
+  - '10мг after ITN (word form "десять миллиграмм"), drug name: метотрексат'
+  word-numbers:
+  - 500мг after ITN (word form "пятьсот миллиграмм")
+  chunk-boundary-dose:
+  - 5мг/кг after ITN (word form "пять миллиграмм на килограмм"), split across chunk
+    boundary
+  control-date:
+  - 14 января (word form "четырнадцатого января"), две недели
+  stenosis-percent:
+  - 70% (extractor returns bare 70 without unit)
+extractor_limits: extract_critical misses word-form numbers and "120 на 80" BP pairs;
+  manual_expectations override those items at evaluation time.
