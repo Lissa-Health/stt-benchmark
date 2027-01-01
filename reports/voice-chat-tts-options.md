@@ -140,8 +140,10 @@ swedencentral, S0; TTS `ru-RU-SvetlanaNeural`, STT ru-RU via SDK).
   Latin `amlodipine` was garbled by every chain (Azure TTS included:
   «Принимая много им 5 мг»); transliteration/SSML phoneme entries in the
   pronunciation dictionary are mandatory for drug names in any engine.
-- **Azure TTS latency (own measurement):** whole-phrase synth p50 0.62 s /
-  max 0.80 s across the 9 phrases (n=27, swedencentral). Slower than local
+- **Azure TTS latency (own measurement):** whole-phrase synth median
+  0.62 s / max 0.80 s — statistic is median/max over 9 per-phrase medians
+  (9 phrases × 3 reps, swedencentral), not pooled over 27 timings.
+  Slower than local
   Silero (~0.07–0.13 s) but numbers/doses survive round-trip.
 - **Updated recommendation:** pilot spoken answers should use Azure
   Speech TTS (numbers verified) or cis_base only after its digit

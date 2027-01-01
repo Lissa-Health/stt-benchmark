@@ -188,6 +188,8 @@ def main() -> int:
             "tok_per_s_p50": percentile(tok_s_vals, 50),
             "reasoning_seen_runs": sum(1 for r in runs if r["reasoning_seen"]),
             "prompt_tokens": runs[0]["prompt_tokens"] if runs else None,
+            "completion_tokens_all": [r["completion_tokens"] for r in runs],
+            "prompt_tokens_all": [r["prompt_tokens"] for r in runs],
             "sample_text": runs[0]["text"][:600] if runs else "",
             "tool_exact": f"{sum(1 for r in tool_runs if tool_exact(r))}/{len(tool_runs)}",
             "tool_samples": [r["text"][:160] for r in tool_runs],
