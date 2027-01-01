@@ -83,6 +83,43 @@ the substitution; tool runs n=10.
   DPA/BAA/ZDR confirmation for this Azure resource; synthetic/deidentified
   only until then.
 
+## Addendum 2 2027-01-01 (owner: try Terra without reasoning; scan all Azure)
+
+Azure deployments in `healthfort-dev-resource` (ARM listing, same
+subscription/endpoint): `gpt-6-luna` (DataZone), `gpt-6-luna-2`,
+`gpt-6.1-sol`, `gpt-6.2-sol`, `gpt-6.1-terra`, `gpt-6.3-astra`,
+`Kimi-K3.1-Pro`, `muse-spark-1.3`, `muse-ember-1.1`, `muse-wonder-1.0`,
+`mistral-ocr-4-0`. Single-shot probe (first content delta): terra
+1.41 s plain / **0.68 s with `reasoning_effort: none`**; gpt-6.1-sol
+1.72 s; gpt-6.3-astra 2.75 s; Kimi-K3.1-Pro / muse-ember-1.1 /
+muse-wonder-1.0 produced no visible content via chat-completions
+(reasoning consumed the budget — earlier spark behaviour). Spark
+supports `reasoning_effort` minimal..max (none rejected,
+400 with the supported list).
+
+Measured n=20 answer + n=10 tool (streaming, same prompts):
+
+| Candidate (Azure Foundry) | First answer p50/p95 | First sentence p50 | tok/s | Tool JSON strict |
+|---|---|---|---|---|
+| `gpt-6.1-terra`, `reasoning_effort: none` | **0.59 / 0.70 s** (n=20) | 0.95 s | 100.3 | **10/10** |
+| `muse-spark-1.3`, `reasoning_effort: minimal` | 1.47 / 1.79 s (n=20) | 1.47 s | 118.2 | 0/10 (empty — reasoning ate the 80-token tool cap) |
+
+Terra sample RU quality correct (500 мг 2×/день, caveats). Pricing:
+terra/spark are **not** in clinical-engine `azure.json5` (only luna
+$0.10/$0.50 and gpt-main/sol $2/$10 per 1M are catalogued) — terra
+cost/turn is unpriced until Azure pricing is confirmed; the deployment
+exists in our subscription, so terra is API-connectable today via the
+same Foundry endpoint.
+
+**Updated recommendation:** Azure-native fast tier = **`gpt-6.1-terra`
+with `reasoning_effort: none`** — 0.59 s to first answer with strict
+10/10 tool JSON and no reasoning inflation; the only measured Azure
+option in the sub-second class. Ministral 8B via OpenRouter remains
+fastest overall (0.39 s) but needs fence/native-tool handling; terra
+is the fastest strict-tool option and stays inside our Azure data
+boundary (PHI terms per LIS-1142 still apply). Price terra in
+`azure.json5` before pilot adoption.
+
 ## Addendum 2027-01-01 (owner: sol too expensive — find faster/cheaper)
 
 Owner rejected `gpt-6.2-sol` on cost and asked for Mistral Mini via

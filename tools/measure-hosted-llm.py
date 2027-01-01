@@ -50,12 +50,13 @@ def percentile(values, pct):
 
 
 def stream_once(model: str, messages: list, api_key: str, max_tokens: int = 220,
-                endpoint: str = ENDPOINT, auth_style: str = "api-key") -> dict:
-    payload = json.dumps(
-        {"model": model, "messages": messages, "stream": True,
-         "stream_options": {"include_usage": True}, "max_completion_tokens": max_tokens},
-        ensure_ascii=False,
-    ).encode("utf-8")
+                endpoint: str = ENDPOINT, auth_style: str = "api-key",
+                extra_params: dict | None = None) -> dict:
+    body = {"model": model, "messages": messages, "stream": True,
+            "stream_options": {"include_usage": True}, "max_completion_tokens": max_tokens}
+    if extra_params:
+        body.update(extra_params)
+    payload = json.dumps(body, ensure_ascii=False).encode("utf-8")
     auth = (
         {"api-key": api_key}
         if auth_style == "api-key"
@@ -135,6 +136,7 @@ def main() -> int:
     parser.add_argument("--endpoint", default=ENDPOINT)
     parser.add_argument("--auth-style", default="api-key", choices=["api-key", "bearer"])
     parser.add_argument("--key-name", default="AI_AZURE_API_KEY")
+    parser.add_argument("--extra-params", default="{}")
     parser.add_argument("--runs", type=int, default=10)
     parser.add_argument("--tool-runs", type=int, default=5)
     parser.add_argument("--out", default="audio/voice_chat/llm/hosted-meg­arouter.json")
@@ -164,7 +166,7 @@ def main() -> int:
         errors = []
         for _ in range(args.runs):
             try:
-                runs.append(stream_once(model, answer_msgs, api_key, endpoint=args.endpoint, auth_style=args.auth_style))
+                runs.append(stream_once(model, answer_msgs, api_key, endpoint=args.endpoint, auth_style=args.auth_style, extra_params=json.loads(args.extra_params)))
             except Exception as e:  # noqa: BLE001 - record per-run failure
                 errors.append(f"{type(e).__name__}: {str(e)[:160]}")
         print(f"== {model} tool x{args.tool_runs} ==", flush=True)
@@ -172,7 +174,7 @@ def main() -> int:
         tool_errors = []
         for _ in range(args.tool_runs):
             try:
-                tool_runs.append(stream_once(model, tool_msgs, api_key, max_tokens=80, endpoint=args.endpoint, auth_style=args.auth_style))
+                tool_runs.append(stream_once(model, tool_msgs, api_key, max_tokens=80, endpoint=args.endpoint, auth_style=args.auth_style, extra_params=json.loads(args.extra_params)))
             except Exception as e:  # noqa: BLE001
                 tool_errors.append(f"{type(e).__name__}: {str(e)[:160]}")
 
@@ -205,7 +207,8 @@ def main() -> int:
         }
         print(json.dumps(results[model], ensure_ascii=False)[:1200], flush=True)
 
-    summary = {"endpoint": args.endpoint, "auth_style": args.auth_style, "models": results}
+    summary = {"endpoint": args.endpoint, "auth_style": args.auth_style,
+               "extra_params": json.loads(args.extra_params), "models": results}
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
