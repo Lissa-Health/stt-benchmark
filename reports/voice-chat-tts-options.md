@@ -115,3 +115,38 @@ invalidation = bump model/dictionary version in the key.
    4 threads) is not the D4as_v5 class — re-measure in the pilot.
 5. Cloud comparison is from public vendor/independent sources only
    (labelled above with source/date/conditions); no keys, no spend.
+
+## Addendum 2027-01-01 (owner follow-up): cis_base measured + Azure Speech round-trip
+
+Owner chose the MIT `cis_base` path with a stress pipeline, and Azure
+Speech was provisioned for measurement (`healthfort-speech`,
+swedencentral, S0; TTS `ru-RU-SvetlanaNeural`, STT ru-RU via SDK).
+
+- **Silero `v5_cis_base_nostress` / `ru_ekaterina` measured** on the same
+  host/threads with stress-marked texts
+  (`dataset/voice_chat/tts_texts_stressed.yaml`, '+' before stressed
+  vowel): synth latency p50 0.065 s / p95 0.081 s (n=27), RTF p50 0.021 —
+  ~2× faster than `v5_ru`, RSS peak 494 MB, model 87 MB. MIT terms apply
+  (LICENSE_CIS). Production stress marking needs an automated stress
+  dictionary; the stressed fixture + `pronunciation_dictionary.yaml` are
+  the seed artefact.
+- **Azure STT round-trip (decisive attribution):** Azure Speech STT
+  transcribed the Azure-TTS WAVs with numbers intact (500 мг, 12 единиц,
+  98, 5,4, 158, 120 на 80 all recognized) but dropped the same numbers
+  from **both** Silero WAV sets (`v5_ru` and `cis_base`: «2 раза» instead
+  of 500 мг, bare units without values). Conclusion: the number loss is a
+  Silero digit-normalization/pronunciation property, not an ASR ceiling —
+  the whisper-small result is corroborated by a stronger independent ASR.
+  Latin `amlodipine` was garbled by every chain (Azure TTS included:
+  «Принимая много им 5 мг»); transliteration/SSML phoneme entries in the
+  pronunciation dictionary are mandatory for drug names in any engine.
+- **Azure TTS latency (own measurement):** whole-phrase synth p50 0.62 s /
+  max 0.80 s across the 9 phrases (n=27, swedencentral). Slower than local
+  Silero (~0.07–0.13 s) but numbers/doses survive round-trip.
+- **Updated recommendation:** pilot spoken answers should use Azure
+  Speech TTS (numbers verified) or cis_base only after its digit
+  normalization is fixed/verified with word-form doses
+  (`pronunciation_dictionary.yaml` rules) and re-measured by Azure STT.
+  The 0-critical-error gate remains **not passed for Silero** in either
+  variant; for Azure TTS it passes on numbers, with drug-name
+  transliteration as the remaining required artefact.

@@ -1,0 +1,18 @@
+# Stress-marked variants of tts_texts.yaml for Silero cis_base (LIS-1139 follow-up).
+# Notation: '+' before the stressed vowel of each word (snakers4 silero-models).
+# Latin drug names are transliterated per pronunciation_dictionary.yaml.
+# Production needs an automated stress dictionary; this file is the seed artefact.
+static_filler:
+  - "провер+яю в+аши посл+едние ан+ализы, одн+у мин+уту."
+  - "смот+рю назнач+ения, подожд+ите немн+ого."
+dose_sentences:
+  - "назн+ачьте метформ+ин 500 мг два р+аза в день п+осле ед+ы."
+  - "инсул+ин 12 ед+иниц п+еред уж+ином."
+drug_names:
+  - "приним+аю амлодип+ин 5 мг к+аждое у+тро."
+  - "метотрекс+ат дес+ять миллигр+амм по понед+ельникам."
+numbers_and_units:
+  - "креатин+ин 98 мкмоль на л+итр, мочеви+на 5,4."
+  - "частот+а серд+ечных сокращ+ений 158 уд+аров в мин+уту, давл+ение 120 на 80."
+questions:
+  - "когд+а отмен+ять антикоагул+янт п+еред опер+ацией?"
