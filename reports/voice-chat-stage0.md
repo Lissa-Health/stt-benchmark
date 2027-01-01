@@ -96,7 +96,21 @@ Mock-adapter smoke (2027-01-01, placeholder silent wavs, removed after):
 3. Blind A/B preference between candidate voices is recorded but never
    overrides the critical-error gate — intelligibility over pleasantness.
 
-## Recording protocol for voice_chat audio (LIS-1138)
+## Source of STT measurements (owner clarification 2027-01-01)
+
+STT quality/latency evidence is **taken from the already completed
+measurements in this repository** (`reports/benchmark-report.md`,
+`reports/results-tables.md`, gold set `dataset/medical_gold/` — e.g.
+GigaAM-family WER/RTF/RAM on 29 segments). LIS-1138 must not re-run
+benchmarks of already measured models. The `voice_chat/` fixtures
+(18 short push-to-talk refs) exist only for utterance-shaped checks
+that conference-length gold segments do not cover (short-utterance
+endpoint latency, chunk-boundary dose split) and are used only if a
+gap shows up; the Stage 0 smoke run used the deterministic mock
+adapter, no model or paid API was measured. Cloud benchmark spend
+ceiling across the project: $5 total (owner decision, see LIS-1142).
+
+## Recording protocol for voice_chat audio (only if a gap is proven, LIS-1138)
 
 RU speakers (≥3, mixed), quiet room, 16 kHz mono wav, one file per ref in
 `audio/voice_chat/<id>.wav`, read naturally at push-to-talk pace; record
