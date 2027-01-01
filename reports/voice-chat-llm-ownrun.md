@@ -104,12 +104,17 @@ Measured n=20 answer + n=10 tool (streaming, same prompts):
 | `gpt-6.1-terra`, `reasoning_effort: none` | **0.59 / 0.70 s** (n=20) | 0.95 s | 100.3 | **10/10** |
 | `muse-spark-1.3`, `reasoning_effort: minimal` | 1.47 / 1.79 s (n=20) | 1.47 s | 118.2 | 0/10 (empty — reasoning ate the 80-token tool cap) |
 
-Terra sample RU quality correct (500 мг 2×/день, caveats). Pricing:
-terra/spark are **not** in clinical-engine `azure.json5` (only luna
-$0.10/$0.50 and gpt-main/sol $2/$10 per 1M are catalogued) — terra
-cost/turn is unpriced until Azure pricing is confirmed; the deployment
-exists in our subscription, so terra is API-connectable today via the
-same Foundry endpoint.
+Terra sample RU quality correct (500 мг 2×/день, caveats). Pricing
+(owner-directed source: `agent-config/opencode/opencode.jsonc`, units
+validated against azure.json5 — luna $0.10/$0.50 and sol $2/$10 match
+exactly there): terra **$1.00 in / $5.00 out** per 1M (cache read
+$0.05, write $1.25); spark $1.25/$4.25 (cache read $0.15). Cost per turn
+at measured sizes: terra 126 in × $1 + 215.5 out (median) × $5 ≈
+**$0.00120/turn (≈$1.20 per 1,000 turns)** — ~2× cheaper than
+gpt-6.2-sol's measured $0.00245/turn; spark 132 × $1.25 + 220 × $4.25 ≈
+$0.00110/turn. Neither terra nor spark is yet in clinical-engine
+`azure.json5`; the deployments exist in our subscription, so terra is
+API-connectable today via the same Foundry endpoint.
 
 **Updated recommendation:** Azure-native fast tier = **`gpt-6.1-terra`
 with `reasoning_effort: none`** — 0.59 s to first answer with strict
@@ -117,8 +122,9 @@ with `reasoning_effort: none`** — 0.59 s to first answer with strict
 option in the sub-second class. Ministral 8B via OpenRouter remains
 fastest overall (0.39 s) but needs fence/native-tool handling; terra
 is the fastest strict-tool option and stays inside our Azure data
-boundary (PHI terms per LIS-1142 still apply). Price terra in
-`azure.json5` before pilot adoption.
+boundary (PHI terms per LIS-1142 still apply). Add terra pricing to
+clinical-engine `azure.json5` ($1/$5, cache read $0.05) when wiring it
+into the engine; price itself is now known (~$1.20/1,000 turns).
 
 ## Addendum 2027-01-01 (owner: sol too expensive — find faster/cheaper)
 
