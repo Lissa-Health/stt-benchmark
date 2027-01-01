@@ -29,6 +29,15 @@ def _fmt(v: float | None, digits: int = 3) -> str:
     return "—" if v is None else f"{v:.{digits}f}"
 
 
+def _percentile(values: list[float], pct: float) -> float | None:
+    """Nearest-rank percentile; used for the Stage 0 latency p95 gate."""
+    if not values:
+        return None
+    ordered = sorted(values)
+    rank = max(1, -(-int(pct * len(ordered)) // 100))
+    return ordered[min(rank, len(ordered)) - 1]
+
+
 def build_report(jsonl_path: Path) -> str:
     rows = [json.loads(line) for line in jsonl_path.read_text(encoding="utf-8").splitlines() if line.strip()]
     # A retried row can leave an earlier error in the JSONL: keep one row per
@@ -46,9 +55,9 @@ def build_report(jsonl_path: Path) -> str:
             by_model[row["model_id"]].append(row)
     header = (
         "| model | n | WER | CER | term recall | critical recall | critical precision | "
-        "neg missing | neg extra | RTF | latency p50, s | peak RAM, MB | CPU avg, % | load s | cost, USD |"
+        "neg missing | neg extra | RTF | latency p50, s | latency p95, s | peak RAM, MB | CPU avg, % | load s | cost, USD |"
     )
-    lines = [header, "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    lines = [header, "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|"]
     for model, model_rows in sorted(by_model.items()):
         metrics = {m: _mean(_values(model_rows, m)) for m in _METRICS}
         latencies = _values(model_rows, "latency_s")
@@ -62,7 +71,8 @@ def build_report(jsonl_path: Path) -> str:
             f"{_fmt(metrics['term_recall'])} | {_fmt(metrics['critical_recall'])} | "
             f"{_fmt(metrics['critical_precision'])} | {_fmt(metrics['negation_missing'])} | "
             f"{_fmt(metrics['negation_extra'])} | {_fmt(rtf)} | "
-            f"{_fmt(statistics.median(latencies) if latencies else None, 2)} | {_fmt(peak, 0)} | "
+            f"{_fmt(statistics.median(latencies) if latencies else None, 2)} | "
+            f"{_fmt(_percentile(latencies, 95), 2)} | {_fmt(peak, 0)} | "
             f"{_fmt(cpu, 1)} | {_fmt(load, 1)} | {cost:.4f} |"
         )
     failed = [r for r in rows if r.get("error")]

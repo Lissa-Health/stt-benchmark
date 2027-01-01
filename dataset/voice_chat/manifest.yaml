@@ -1,0 +1,113 @@
+# Voice-chat push-to-talk corpus (LIS-1137): synthetic RU utterances, no PHI.
+# Audio recorded locally under audio/voice_chat/ (gitignored, not committed);
+# refs/*.txt are the committed references. consent=synthetic passes the runner PHI gate.
+audio_root: ../../audio/voice_chat
+items:
+  - id: dose-mg
+    file: dose-mg.wav
+    ref: refs/dose-mg.txt
+    domain: voice_chat
+    consent: synthetic
+    tags: [dose, drug, ru, push-to-talk]
+  - id: dose-ml
+    file: dose-ml.wav
+    ref: refs/dose-ml.txt
+    domain: voice_chat
+    consent: synthetic
+    tags: [dose, unit, ru, push-to-talk]
+  - id: lab-hba1c
+    file: lab-hba1c.wav
+    ref: refs/lab-hba1c.txt
+    domain: voice_chat
+    consent: synthetic
+    tags: [lab, number, ru, push-to-talk]
+  - id: lab-creatinine
+    file: lab-creatinine.wav
+    ref: refs/lab-creatinine.txt
+    domain: voice_chat
+    consent: synthetic
+    tags: [lab, unit, ru, push-to-talk]
+  - id: vitals-negation
+    file: vitals-negation.wav
+    ref: refs/vitals-negation.txt
+    domain: voice_chat
+    consent: synthetic
+    tags: [vitals, negation, ru, push-to-talk]
+  - id: allergy-negation
+    file: allergy-negation.wav
+    ref: refs/allergy-negation.txt
+    domain: voice_chat
+    consent: synthetic
+    tags: [negation, drug, ru, push-to-talk]
+  - id: hr-bp
+    file: hr-bp.wav
+    ref: refs/hr-bp.txt
+    domain: voice_chat
+    consent: synthetic
+    tags: [vitals, number, ru, push-to-talk]
+  - id: drug-latin
+    file: drug-latin.wav
+    ref: refs/drug-latin.txt
+    domain: voice_chat
+    consent: synthetic
+    tags: [drug, codeswitch, ru, push-to-talk]
+  - id: drug-codeswitch
+    file: drug-codeswitch.wav
+    ref: refs/drug-codeswitch.txt
+    domain: voice_chat
+    consent: synthetic
+    tags: [drug, codeswitch, word-number, ru, push-to-talk]
+  - id: word-numbers
+    file: word-numbers.wav
+    ref: refs/word-numbers.txt
+    domain: voice_chat
+    consent: synthetic
+    tags: [dose, word-number, ru, push-to-talk]
+  - id: red-flag-chest
+    file: red-flag-chest.wav
+    ref: refs/red-flag-chest.txt
+    domain: voice_chat
+    consent: synthetic
+    tags: [red-flag, ru, push-to-talk]
+  - id: chunk-boundary-dose
+    file: chunk-boundary-dose.wav
+    ref: refs/chunk-boundary-dose.txt
+    domain: voice_chat
+    consent: synthetic
+    tags: [dose, chunk-boundary, ru, push-to-talk]
+  - id: no-pneumonia
+    file: no-pneumonia.wav
+    ref: refs/no-pneumonia.txt
+    domain: voice_chat
+    consent: synthetic
+    tags: [negation, ru, push-to-talk]
+  - id: insulin-iu
+    file: insulin-iu.wav
+    ref: refs/insulin-iu.txt
+    domain: voice_chat
+    consent: synthetic
+    tags: [dose, unit, ru, push-to-talk]
+  - id: control-date
+    file: control-date.wav
+    ref: refs/control-date.txt
+    domain: voice_chat
+    consent: synthetic
+    tags: [date, word-number, ru, push-to-talk]
+  - id: question-anticoag
+    file: question-anticoag.wav
+    ref: refs/question-anticoag.txt
+    domain: voice_chat
+    consent: synthetic
+    tags: [question, ru, push-to-talk]
+  - id: stenosis-percent
+    file: stenosis-percent.wav
+    ref: refs/stenosis-percent.txt
+    domain: voice_chat
+    consent: synthetic
+    tags: [number, percent, ru, push-to-talk]
+  - id: fever-cough
+    file: fever-cough.wav
+    ref: refs/fever-cough.txt
+    domain: voice_chat
+    consent: synthetic
+    tags: [symptom, number, ru, push-to-talk]

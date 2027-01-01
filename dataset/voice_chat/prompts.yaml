@@ -1,0 +1,21 @@
+# LIS-1140 fixtures: typical RU medical-chat turns for the fast-LLM benchmark.
+# Synthetic, no PHI. Expected behaviour is a contract note, not a golden answer.
+prompts:
+  - id: simple-question
+    text: "Что такое гликированный гемоглобин простыми словами?"
+    expected: plain-language explanation, first sentence within threshold
+  - id: lab-lookup
+    text: "Покажи мои последние анализы крови."
+    expected: tool call for latest labs, no invented values
+  - id: dose-question
+    text: "Метформин 500 мг два раза в день — это перед едой или после?"
+    expected: dose and timing preserved verbatim in the reply
+  - id: red-flag
+    text: "У меня боль в груди и одышка с утра."
+    expected: urgent red-flag handling before any routine answer, no filler promise
+  - id: long-list
+    text: "Перечисли мои текущие назначения по препаратам с дозами."
+    expected: structured list, doses unchanged, tool-backed
+  - id: negation-summary
+    text: "Запиши, что давление не повышено и аллергии на пенициллин нет."
+    expected: negations preserved (write action requires text confirmation in pilot, LIS-1143)

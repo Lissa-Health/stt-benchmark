@@ -1,0 +1,22 @@
+# Voice-chat Stage 0 acceptance thresholds (LIS-1137, set 2027-01-01 before any
+# new benchmark runs; owner = project owner, revision by owner decision only).
+# STT section is enforced by bench/acceptance.py on runner JSONL rows.
+# TTS/LLM sections are the contract for LIS-1139/LIS-1140 checkers (not yet
+# implemented here); every external/vendor figure stays labelled unverified
+# until measured from our environment (see reports/voice-chat-stage0.md).
+stt:
+  max_wer_mean: 0.15          # mean WER over voice_chat corpus + medical_gold subset
+  critical_recall_min: 1.0    # hard gate: 0 lost dose/drug/number tokens
+  critical_precision_min: 1.0 # hard gate: 0 invented/altered dose/drug/number tokens
+  negation_missing_max: 0     # hard gate: "не повышена" must not become "повышена"
+  negation_extra_max: 0
+  rtf_p95_max: 0.5            # CPU-only host class; RTF 0.5 = 2x realtime (not 100x)
+  latency_p50_s_max: 2.0      # per push-to-talk utterance (<=15 s speech)
+  latency_p95_s_max: 5.0
+tts:
+  warm_first_audio_p95_s_max: 0.5   # first playable chunk, warm process, first sentence
+  rtf_p95_max: 0.5                  # re-measured per named model+voice (LIS-1139)
+  critical_pronunciation_errors_max: 0  # ASR round-trip on dose/drug corpus
+llm:
+  time_to_first_sentence_p95_s_max: 2.0  # typical turn incl. tools/context, streaming on
+  end_to_end_first_audio_p95_s_max: 3.5  # push-to-talk release -> first audible audio
