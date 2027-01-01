@@ -1,0 +1,31 @@
+# Pronunciation dictionary artefact (LIS-1139): written form -> spoken form
+# to feed TTS normalization/SSML before synthesis. Word-form numbers are used
+# for doses so the synthesizer does not have to guess digit reading; Latin
+# drug names are transliterated for RU voices.
+drugs:
+  метформин:
+    latin: metformin
+    spoken: "метформи́н пятьсо́т миллигра́мм"
+  амлодипин:
+    latin: amlodipine
+    spoken: "амлодипи́н пять миллигра́мм"
+  метотрексат:
+    latin: methotrexate
+    spoken: "метотрекса́т десять миллигра́мм"
+  инсулин:
+    spoken: "инсули́н двена́дцать едини́ц"
+  антикоагулянт:
+    spoken: "антикоагуля́нт"
+units:
+  мг: "миллигра́мм"
+  мкг: "микрогра́мм"
+  мл: "миллили́тр"
+  ммоль/л: "миллимо́ль на литр"
+  мкмоль/л: "микромо́ль на литр"
+  МЕ: "едини́ц"
+  "%": "проце́нтов"
+rules:
+  - "Doses are synthesized from word forms, never bare digits."
+  - "Blood pressure is read as «сто два́дцать на восемьде́сят», not «120 на 80»."
+  - "Decimal lab values use comma pronunciation («пять це́лых четы́ре»)."
+  - "Latin drug names are transliterated for RU voices (see drugs.*.spoken)."
